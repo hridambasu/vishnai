@@ -1,0 +1,19 @@
+export { DataVault } from './DataVault';
+export { MemoryAdapter } from './storage/MemoryAdapter';
+export type { Consent } from './consent/Consent';
+import { DataVault, MemoryAdapter } from '@vault/vault-client';
+import { generateRootKey } from '@vault/crypto';
+
+const rootKey = await generateRootKey();
+const vault = new DataVault(rootKey, new MemoryAdapter());
+
+await vault.putField('passport_number', 'passport.v1', 'A12345678');
+
+const consent = {
+  fields: ['passport_number'],
+  purpose: 'visa-application',
+  expiresAt: new Date(Date.now() + 3600_000),
+  signature: 'user-signed'
+};
+
+const passport = await vault.getField('passport_number', consent);
