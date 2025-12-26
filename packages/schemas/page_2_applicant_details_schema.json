@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ApplicantDetails",
+  "type": "object",
+  "required": [
+    "surname",
+    "given_names",
+    "gender",
+    "dob",
+    "birth_city",
+    "birth_country",
+    "citizenship_id"
+  ],
+  "properties": {
+    "surname": { "$ref": "#/definitions/EncryptedField" },
+    "given_names": { "$ref": "#/definitions/EncryptedField" },
+    "previous_name": { "$ref": "#/definitions/EncryptedField" },
+    "gender": { "$ref": "#/definitions/EncryptedField" },
+    "dob": { "$ref": "#/definitions/EncryptedField" },
+    "birth_city": { "$ref": "#/definitions/EncryptedField" },
+    "birth_country": { "$ref": "#/definitions/EncryptedField" },
+    "citizenship_id": { "$ref": "#/definitions/EncryptedField" },
+    "religion": { "$ref": "#/definitions/EncryptedField" },
+    "education": { "$ref": "#/definitions/EncryptedField" }
+  },
+  "definitions": {
+    "EncryptedField": {
+      "$ref": "EncryptedField.schema.json"
+    }
+  }
+}

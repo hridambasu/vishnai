@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ApplicationRegistration",
+  "type": "object",
+  "required": [
+    "application_id",
+    "visa_service",
+    "passport_type",
+    "nationality",
+    "port_of_arrival",
+    "expected_arrival_date",
+    "dob_commitment",
+    "email_commitment"
+  ],
+  "properties": {
+    "application_id": { "type": "string", "format": "uuid" },
+    "visa_service": {
+      "type": "string",
+      "enum": ["eTourist", "eBusiness", "eMedical", "eConference", "eMedicalAttendant"]
+    },
+    "passport_type": { "type": "string" },
+    "nationality": { "type": "string" },
+    "port_of_arrival": { "type": "string" },
+    "expected_arrival_date": { "type": "string", "format": "date" },
+    "dob_commitment": { "type": "string" },
+    "email_commitment": { "type": "string" }
+  }
+}
