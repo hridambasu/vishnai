@@ -1,0 +1,11 @@
+{
+  "claims_verified": {
+    "age_over_18": true,
+    "passport_valid_6_months": true
+  },
+  "document_quality": {
+    "passport_bio": "pass",
+    "photo": "pass"
+  },
+  "checklist_status": "complete"
+}

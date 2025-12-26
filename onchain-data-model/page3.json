@@ -1,0 +1,6 @@
+{
+  "claim_id": "passport_valid_6_months",
+  "statement": "expiry_date >= arrival + 6 months",
+  "proof": "ZK_PROOF",
+  "valid_until": "timestamp"
+}
