@@ -1,3 +1,6 @@
+/*
+In-Memory Adapter (For Tests & MVP)
+*/
 import { StorageAdapter } from './StorageAdapter';
 import { EncryptedField } from '@vault/crypto';
 

@@ -1,3 +1,6 @@
+/*
+Storage Adapter Interface (Critical Abstraction)
+*/
 import { EncryptedField } from '@vault/crypto';
 
 export interface StorageAdapter {

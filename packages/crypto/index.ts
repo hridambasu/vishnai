@@ -1,3 +1,6 @@
+/*
+High-Level Vault Helper (Field → EncryptedField)
+*/
 import { encryptField, decryptField } from './encrypt';
 import { commit } from './commit';
 import { EncryptedField } from './types';

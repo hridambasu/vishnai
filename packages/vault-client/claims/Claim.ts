@@ -1,3 +1,6 @@
+/*
+Claim Interface (No ZK Yet - MVP Safe)
+*/
 export interface Claim {
   claimId: string;
   value: boolean;

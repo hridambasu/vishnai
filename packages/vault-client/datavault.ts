@@ -1,3 +1,6 @@
+/*
+Core DataVault Class
+*/
 import { StorageAdapter } from './storage/StorageAdapter';
 import { Consent, isConsentValid } from './consent/Consent';
 import {

@@ -1,3 +1,6 @@
+/*
+Encryption & Decryption (AES-256-GCM)
+*/
 import { deriveFieldKey } from './keys.ts';
 
 const encoder = new TextEncoder();

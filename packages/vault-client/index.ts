@@ -1,6 +1,11 @@
+/*
+Public SDK Entry Point
+*/
 export { DataVault } from './DataVault';
 export { MemoryAdapter } from './storage/MemoryAdapter';
 export type { Consent } from './consent/Consent';
+
+// Example Usage
 import { DataVault, MemoryAdapter } from '@vault/vault-client';
 import { generateRootKey } from '@vault/crypto';
 
