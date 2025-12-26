@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PassportDetails",
+  "type": "object",
+  "required": [
+    "passport_number",
+    "issue_date",
+    "expiry_date"
+  ],
+  "properties": {
+    "passport_number": { "$ref": "EncryptedField.schema.json" },
+    "place_of_issue": { "$ref": "EncryptedField.schema.json" },
+    "issue_date": { "$ref": "EncryptedField.schema.json" },
+    "expiry_date": { "$ref": "EncryptedField.schema.json" },
+    "other_passport_held": { "type": "boolean" }
+  }
+}
