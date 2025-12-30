@@ -18,3 +18,4 @@ export async function commit(value: string): Promise<string> {
 
   return Buffer.from(hash).toString('hex');
 }
+

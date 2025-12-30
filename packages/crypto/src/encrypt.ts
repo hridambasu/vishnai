@@ -1,7 +1,7 @@
 /*
 Encryption & Decryption (AES-256-GCM)
 */
-import { deriveFieldKey } from './keys.ts';
+import { deriveFieldKey } from './keys';
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -50,3 +50,4 @@ export async function decryptField(
 
   return decoder.decode(decrypted);
 }
+

@@ -12,3 +12,4 @@ export function isConsentValid(consent: Consent, fieldId: string): boolean {
     consent.expiresAt.getTime() > Date.now()
   );
 }
+

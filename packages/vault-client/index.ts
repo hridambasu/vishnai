@@ -1,7 +1,7 @@
 /*
 Public SDK Entry Point
 */
-export { DataVault } from './DataVault';
+export { DataVault } from './datavault';
 export { MemoryAdapter } from './storage/MemoryAdapter';
 export type { Consent } from './consent/Consent';
 

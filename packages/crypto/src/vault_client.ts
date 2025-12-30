@@ -17,3 +17,4 @@ export async function generateRootKey(): Promise<CryptoKey> {
     ['deriveKey']
   );
 }
+
