@@ -71,7 +71,7 @@ export async function signConsent(
     messageBytes
   );
 
-  return Buffer.from(signature).toString('base64');
+  return btoa(String.fromCharCode(...new Uint8Array(signature)));
 }
 
 /**
@@ -88,7 +88,11 @@ export async function verifyConsent(
 ): Promise<boolean> {
   const message = serializeConsent(consent);
   const messageBytes = encoder.encode(message);
-  const signatureBytes = Buffer.from(signature, 'base64');
+  const signatureBinary = atob(signature);
+  const signatureBytes = new Uint8Array(signatureBinary.length);
+  for (let i = 0; i < signatureBinary.length; i++) {
+    signatureBytes[i] = signatureBinary.charCodeAt(i);
+  }
 
   return crypto.subtle.verify(
     {
@@ -107,7 +111,7 @@ export async function verifyConsent(
  */
 export async function exportPublicKey(publicKey: CryptoKey): Promise<string> {
   const exported = await crypto.subtle.exportKey('raw', publicKey);
-  return Buffer.from(exported).toString('hex');
+  return Array.from(new Uint8Array(exported), b => b.toString(16).padStart(2, '0')).join('');
 }
 
 /**
@@ -116,7 +120,10 @@ export async function exportPublicKey(publicKey: CryptoKey): Promise<string> {
  * @returns CryptoKey public key object
  */
 export async function importPublicKey(hexKey: string): Promise<CryptoKey> {
-  const keyBytes = Buffer.from(hexKey, 'hex');
+  const keyBytes = new Uint8Array(hexKey.length / 2);
+  for (let i = 0; i < hexKey.length; i += 2) {
+    keyBytes[i / 2] = parseInt(hexKey.slice(i, i + 2), 16);
+  }
   return crypto.subtle.importKey(
     'raw',
     keyBytes,

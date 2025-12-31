@@ -7,11 +7,17 @@ const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
 function base64(buffer: ArrayBuffer): string {
-  return Buffer.from(buffer).toString('base64');
+  const bytes = new Uint8Array(buffer);
+  return btoa(String.fromCharCode(...bytes));
 }
 
 function fromBase64(b64: string): ArrayBuffer {
-  return Buffer.from(b64, 'base64');
+  const binary = atob(b64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes.buffer;
 }
 
 export async function encryptField(
@@ -25,12 +31,12 @@ export async function encryptField(
   const encrypted = await crypto.subtle.encrypt(
     { name: 'AES-GCM', iv },
     key,
-    encoder.encode(value)
+    encoder.encode(value).buffer
   );
 
   return {
     ciphertext: base64(encrypted),
-    iv: base64(iv)
+    iv: base64(iv.buffer)
   };
 }
 

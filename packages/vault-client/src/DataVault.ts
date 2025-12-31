@@ -87,7 +87,7 @@ export class DataVault {
 
     return JSON.stringify({
       ...JSON.parse(payload),
-      signature: Buffer.from(signature).toString('hex')
+      signature: Array.from(new Uint8Array(signature), b => b.toString(16).padStart(2, '0')).join('')
     });
   }
 

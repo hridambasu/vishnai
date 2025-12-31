@@ -29,7 +29,7 @@ export class IndexedDBAdapter implements StorageAdapter {
     }
 
     this.db = await openDB<VaultDB>(DB_NAME, DB_VERSION, {
-      upgrade(db) {
+      upgrade(db: IDBPDatabase<VaultDB>) {
         if (!db.objectStoreNames.contains(STORE_NAME)) {
           db.createObjectStore(STORE_NAME);
         }

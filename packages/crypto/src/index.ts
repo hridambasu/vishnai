@@ -12,6 +12,7 @@ import {
   computeCommitmentHash,
   type Commitment
 } from './commitReveal';
+import { generateSigningKeyPair, signConsent, verifyConsent, exportPublicKey, importPublicKey, Consent } from './signatures';
 
 export async function createEncryptedField(
   rootKey: CryptoKey,
