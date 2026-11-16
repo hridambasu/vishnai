@@ -16,5 +16,8 @@ export async function commit(value: string): Promise<string> {
     encoder.encode(value)
   );
 
-  return Buffer.from(hash).toString('hex');
+  // Convert ArrayBuffer to hex string without using Buffer (for browser compatibility)
+  const bytes = new Uint8Array(hash);
+  const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+  return hex;
 }

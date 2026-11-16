@@ -4,6 +4,7 @@ High-Level Vault Helper (Field → EncryptedField)
 import { encryptField, decryptField } from './encrypt';
 import { commit } from './commit';
 import { EncryptedField } from './types';
+import { generateRootKey } from './vault_client';
 
 export async function createEncryptedField(
   rootKey: CryptoKey,
@@ -35,3 +36,6 @@ export async function openEncryptedField(
     parsed.iv
   );
 }
+
+export { generateRootKey };
+export type { EncryptedField };

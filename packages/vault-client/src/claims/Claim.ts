@@ -8,3 +8,4 @@ export interface Claim {
   expiresAt?: string;
   signature: string;
 }
+

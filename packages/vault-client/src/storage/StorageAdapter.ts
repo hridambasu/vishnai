@@ -9,3 +9,4 @@ export interface StorageAdapter {
   delete(fieldId: string): Promise<void>;
   list(): Promise<string[]>;
 }
+

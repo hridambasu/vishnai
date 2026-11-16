@@ -5,3 +5,4 @@ export interface EncryptedField {
   commitment: string;
   created_at: string;
 }
+

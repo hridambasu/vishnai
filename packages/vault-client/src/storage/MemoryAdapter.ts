@@ -23,3 +23,4 @@ export class MemoryAdapter implements StorageAdapter {
     return Array.from(this.store.keys());
   }
 }
+

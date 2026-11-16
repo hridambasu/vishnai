@@ -1,11 +1,17 @@
 {
   "name": "@vault/schemas",
+  "version": "1.0.0",
   "scripts": {
-    "generate": "ts-node generate-types.ts"
+    "generate": "ts-node src/generate-types.ts",
+    "build": "npm run generate",
+    "clean": "rm -rf src/generated"
   },
   "devDependencies": {
-    "json-schema-to-typescript": "^13.0.0",
-    "glob": "^10.3.10",
-    "ts-node": "^10.9.2"
+    "json-schema-to-typescript": "^15.0.4",
+    "glob": "^13.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.0",
+    "@types/node": "^20.0.0"
   }
 }
+
