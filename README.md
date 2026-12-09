@@ -1,126 +1,221 @@
-# OnChain Visa Agent V1
+# OnChain Visa Agent
 
-A privacy-focused, agentic system for automating visa applications with:
-- **Field-level encryption** - No plaintext data persistence
-- **Decentralized storage** - IPFS integration for encrypted data
-- **On-chain commit-reveal** - Ethereum smart contracts for verification
-- **AI agent automation** - LangChain-powered form filling
-- **Token economy** - Hybrid payment system (tokens + stablecoins)
+Privacy-preserving, agent-assisted visa applications: an encrypted personal data vault, an AI agent that fills the forms from a consent-scoped view of that vault, and Ethereum contracts that anchor each application with salted commitments instead of personal data.
 
-## Architecture
+[![CI](https://github.com/hridambasu/onchain-v1/actions/workflows/ci.yml/badge.svg)](https://github.com/hridambasu/onchain-v1/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Node](https://img.shields.io/badge/node-%E2%89%A522.10-339933)
+![Solidity](https://img.shields.io/badge/solidity-0.8.28-363636)
 
+Visa forms ask for some of the most sensitive data a person has: passport details, date of birth, travel history, security disclosures. This project explores a design in which:
+
+- **the data stays encrypted on the applicant's device**, field by field, under keys that never leave it;
+- **an AI agent fills the forms but can only read what the applicant approved**, for a limited time, through signed consent tokens;
+- **only commitments go on-chain.** The registry records a salted hash of each form page, and an authority verifies the pages the applicant chooses to reveal to it.
+
+> [!NOTE]
+> This is a research prototype. It has not been audited and is not affiliated with any government or visa service. The form model follows the structure of the Indian e-Visa application.
+
+## How it works
+
+```mermaid
+flowchart LR
+    subgraph Device["Applicant device"]
+        Vault["DataVault<br/>AES-256-GCM per field"]
+        Keys["Root key + Ed25519 owner key"]
+        Keys --> Vault
+    end
+    Storage[("Storage<br/>IndexedDB / IPFS")]
+    subgraph Agent["Form-filling agent"]
+        LLM["LangChain tool-calling agent"]
+        Tools["vault tools<br/>(bound to one consent token)"]
+        Check["schema + business-rule validation"]
+        LLM --> Tools
+        LLM --> Check
+    end
+    subgraph Chain["Ethereum"]
+        Registry["ApplicationRegistry<br/>page commitments, lifecycle"]
+        CR["CommitReveal<br/>field commitments"]
+        Staking["AgentStaking + VisaToken"]
+    end
+    Authority(["Authority"])
+
+    Vault -- "ciphertext + commitment" --> Storage
+    Vault -- "signed consent" --> Tools
+    Check -- "validated application" --> Commit["commitApplicationPages"]
+    Commit -- "keccak256(page ‖ salt)" --> Registry
+    Vault -. "field commitment" .-> CR
+    Commit -. "page + salt, off-chain" .-> Authority
+    Authority -- "verifyPageReveal / decide" --> Registry
 ```
-┌─────────────┐
-│  Web App    │
-└──────┬──────┘
-       │
-       ▼
-┌─────────────┐     ┌─────────────┐
-│  DataVault  │────▶│  IPFS       │
-└──────┬──────┘     └─────────────┘
-       │
-       ▼
-┌─────────────┐     ┌─────────────┐
-│ AI Agent    │────▶│  Smart      │
-│ (LangChain) │     │  Contracts  │
-└─────────────┘     └─────────────┘
-```
+
+1. The applicant's values are encrypted into `EncryptedField` records. Each record carries a commitment `keccak256(value ‖ salt)`; the salt is sealed inside the ciphertext.
+2. The applicant signs a consent token naming the fields the agent may read, the purpose, and an expiry.
+3. The agent fills the five form pages with tools bound to that token, checks its work with validation tools, and returns structured output that is validated again before it is accepted.
+4. Each page is committed with a fresh salt and anchored in `ApplicationRegistry`. Page contents never go on-chain; an authority who receives a page and its salt off-chain checks it with `verifyPageReveal`.
+
+See [docs/architecture.md](docs/architecture.md) for the full design, sequence diagrams and threat model.
 
 ## Packages
 
-### `@vault/crypto`
-Core cryptographic primitives:
-- AES-256-GCM field encryption
-- HKDF key derivation
-- Commit-reveal scheme (keccak256)
-- Ed25519 signatures
-- Poseidon hash (ZK-ready)
+| Package                                        | Description                                                                                                                 |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| [`@vault/crypto`](packages/crypto)             | AES-256-GCM field encryption, HKDF key derivation, keccak256 commit-reveal, Ed25519 consent and claim signatures, Poseidon. |
+| [`@vault/vault-client`](packages/vault-client) | `DataVault` SDK: consent-checked reads, commitment reveals, signed derived claims; memory, IndexedDB and IPFS storage.      |
+| [`@vault/agent`](packages/agent)               | LangChain agent with consent-scoped vault tools, Zod output schemas, business-rule validation and page commitments.         |
+| [`@vault/contracts`](packages/contracts)       | Solidity: `CommitReveal`, `ApplicationRegistry`, `VisaToken`, `AgentStaking`. Hardhat 3, Ignition deployment, Mocha tests.  |
+| [`@vault/schemas`](packages/schemas)           | JSON Schemas (draft 2020-12) for the data model, generated TypeScript types, an Ajv validator and validated examples.       |
+| [`examples`](examples)                         | Runnable quickstart (no LLM needed) and an end-to-end agent run.                                                            |
 
-### `@vault/vault-client`
-Main SDK for data vault operations:
-- `DataVault` - Core vault class
-- Storage adapters (Memory, IndexedDB, IPFS)
-- Consent management
-- Claim generation
+## Getting started
 
-### `@vault/agent`
-AI agent for visa application automation:
-- LangChain orchestrator
-- Form filling tools
-- Validation tools
-- Structured output schemas
-
-### `@vault/contracts`
-Ethereum smart contracts:
-- `CommitReveal.sol` - Commit-reveal verification
-- `ApplicationRegistry.sol` - Application lifecycle
-- `VisaToken.sol` - Utility token
-- `AgentStaking.sol` - Agent reputation system
-
-### `@vault/schemas`
-JSON schemas and TypeScript type generation
-
-## Getting Started
-
-### Installation
+Requirements: Node.js 22.10 or later and pnpm 10 (`corepack enable` installs the version pinned in `package.json`).
 
 ```bash
-npm install
+git clone https://github.com/hridambasu/onchain-v1.git
+cd onchain-v1
+corepack enable
+pnpm install
+pnpm build
+pnpm test
 ```
 
-### Build
+Then run the quickstart, which needs no API key or blockchain:
 
 ```bash
-npm run build
+pnpm example:quickstart
 ```
 
-### Development
+To run the agent against a real model, copy `.env.example` to `.env`, set `OPENAI_API_KEY`, and run `pnpm example:agent`.
 
-```bash
-npm run dev
-```
+## Usage
 
-## Usage Example
+### Store data and share it with consent
 
-```typescript
+```ts
+import { generateRootKey, generateSigningKeyPair, issueConsent } from '@vault/crypto';
 import { DataVault, IndexedDBAdapter } from '@vault/vault-client';
-import { generateRootKey } from '@vault/crypto';
-import { VisaAgentOrchestrator } from '@vault/agent';
 
-// Initialize vault
-const rootKey = await generateRootKey();
-const vault = new DataVault(rootKey, new IndexedDBAdapter());
-
-// Store user data
-await vault.putField('passport_number', 'passport.v1', 'A12345678');
-await vault.putField('dob', 'identity.dob.v1', '1990-01-01');
-
-// Initialize AI agent
-const agent = new VisaAgentOrchestrator({
-  vault,
-  openAIApiKey: process.env.OPENAI_API_KEY!
+const owner = await generateSigningKeyPair(); // the applicant's signing key
+const vault = new DataVault({
+  rootKey: await generateRootKey(),
+  storage: new IndexedDBAdapter(),
+  consentPublicKey: owner.publicKey // only consent signed by this key is honoured
 });
 
-// Process application
-const consent = {
+await vault.putField('passport_number', 'passport.number.v1', 'A12345678');
+await vault.putField('dob', 'identity.dob.v1', '1990-01-01');
+
+const consent = await issueConsent(owner.privateKey, {
   fields: ['passport_number', 'dob'],
   purpose: 'visa-application',
-  expiresAt: new Date(Date.now() + 3600_000),
-  signature: 'signed'
-};
+  ttlMs: 15 * 60 * 1000
+});
 
-const application = await agent.processApplication(consent);
+await vault.getField('passport_number', consent); // 'A12345678'
+await vault.getField('email', consent); // throws ConsentError
 ```
 
-## Design Principles
+Share a fact instead of the value with a signed claim:
 
-- **No plaintext persistence** - All sensitive data encrypted
-- **No server dependency** - Client-side encryption
-- **Explicit consent** - Every access requires user consent
-- **Field-level encryption** - Granular privacy control
-- **Storage-agnostic** - Works with any storage backend
-- **ZK-ready** - Commitments compatible with zero-knowledge proofs
+```ts
+const claim = await vault.deriveClaim({
+  claimId: 'adult',
+  statement: 'age >= 18 on 2026-09-15',
+  consent,
+  signingKey: owner.privateKey,
+  evaluate: async (read) => (await read('dob')) <= '2008-09-15'
+});
+```
+
+### Fill the application with the agent
+
+The agent works with any LangChain chat model that supports tool calling.
+
+```ts
+import { ChatOpenAI } from '@langchain/openai';
+import { VisaAgentOrchestrator, commitApplicationPages } from '@vault/agent';
+
+const agent = new VisaAgentOrchestrator({ vault, model: new ChatOpenAI({ model: 'gpt-4o-mini' }) });
+
+const application = await agent.processApplication(consent, {
+  instructions: 'eTourist visa, arriving at Delhi on 2026-09-15.'
+});
+const pages = commitApplicationPages(application); // [{ page, data, hash, salt }, ...]
+```
+
+### Anchor it on-chain
+
+```ts
+import { applicationIdToBytes32 } from '@vault/agent';
+import { toUtf8Bytes } from 'ethers';
+
+// `registry` is an ethers Contract for ApplicationRegistry, connected to the applicant's wallet.
+const id = applicationIdToBytes32(application.page_1.application_id);
+await registry.createApplication(id, { value: await registry.applicationFee() });
+await registry.submitPageCommitments(
+  id,
+  pages.map((p) => p.hash)
+);
+await registry.finalizeApplication(id);
+
+// The authority, given page 3 and its salt off-chain:
+await registry.verifyPageReveal(id, 3, toUtf8Bytes(pages[2].data), pages[2].salt); // true
+```
+
+Deploy the contracts to a local node with Hardhat Ignition:
+
+```bash
+pnpm --filter @vault/contracts node          # terminal 1
+pnpm --filter @vault/contracts deploy:local  # terminal 2
+```
+
+## Security model
+
+- **No plaintext at rest.** Storage adapters only see `EncryptedField` records. Each field has its own AES-256-GCM key derived from the root key with HKDF-SHA-256, and the schema version is bound to the ciphertext as associated data.
+- **Hiding commitments.** Commitments are salted with 32 random bytes, so a low-entropy value such as a date of birth cannot be recovered by hashing guesses. The same `keccak256(value ‖ salt)` is checked on-chain.
+- **Explicit, verifiable consent.** Every read is checked against an Ed25519-signed token for scope, expiry and signature. The agent's vault tools are bound to one token, and the agent never learns the names of fields outside it.
+- **Validated output.** The agent's answer must pass the Zod schemas and the business rules (passport validity, minimum age, date ordering) before it is returned.
+- **Least data on-chain.** Contracts store hashes, statuses and fees. Roles (`AUTHORITY_ROLE`, `SLASHER_ROLE`, `REWARDER_ROLE`) gate every privileged action.
+
+Values the agent reads are sent to the model provider you configure. Use a provider whose data terms you accept, or a locally hosted model. See [SECURITY.md](SECURITY.md) and the [threat model](docs/architecture.md#threat-model-and-limitations).
+
+## Development
+
+| Command          | What it does                                                          |
+| ---------------- | --------------------------------------------------------------------- |
+| `pnpm build`     | Builds every package (TypeScript, generated schema types, Solidity)   |
+| `pnpm test`      | Runs the Vitest suites, the Hardhat contract tests and the quickstart |
+| `pnpm typecheck` | Type-checks sources and tests                                         |
+| `pnpm lint`      | ESLint                                                                |
+| `pnpm format`    | Prettier (including Solidity)                                         |
+| `pnpm check`     | Everything CI runs                                                    |
+
+Contracts compile with the `solc` 0.8.28 npm package, so no compiler download is needed. Set `SOLC_PATH` to a native `solc` binary for faster builds.
+
+```
+onchain-v1/
+├── packages/
+│   ├── crypto/          @vault/crypto        primitives
+│   ├── vault-client/    @vault/vault-client  DataVault SDK and storage adapters
+│   ├── agent/           @vault/agent         LangChain agent, schemas, validation
+│   ├── contracts/       @vault/contracts     Solidity, tests, Ignition module
+│   └── schemas/         @vault/schemas       JSON Schemas, types, examples
+├── examples/            runnable examples
+└── docs/                architecture and design notes
+```
+
+## Roadmap
+
+- Zero-knowledge claims: prove predicates such as "age ≥ 18" over Poseidon commitments instead of signing them.
+- Token-based fee payment in `ApplicationRegistry` using `VisaToken.calculateDiscountedFee`.
+- Document upload pipeline for the authority vault (`UploadedDocument`).
+- A reference web client.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT
+[MIT](LICENSE) © Hridam Basu
