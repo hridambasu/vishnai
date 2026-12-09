@@ -1,23 +1,33 @@
 {
   "name": "@vault/agent",
-  "version": "1.0.0",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LangChain agent that fills visa application forms from a consent-scoped view of the user's data vault and produces schema-validated output with page commitments.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "build": "tsc",
-    "dev": "tsc --watch",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@langchain/core": "^0.3.0",
-    "@langchain/openai": "^0.3.0",
-    "langchain": "^0.3.0",
-    "zod": "^3.22.0",
+    "@langchain/core": "^1.5.3",
+    "@vault/crypto": "workspace:*",
     "@vault/vault-client": "workspace:*",
-    "@vault/crypto": "workspace:*"
-  },
-  "devDependencies": {
-    "typescript": "^5.3.0"
+    "langchain": "^1.6.11",
+    "zod": "^4.6.7"
   }
 }
-
