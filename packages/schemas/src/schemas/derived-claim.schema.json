@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hridambasu/onchain-v1/main/packages/schemas/src/schemas/derived-claim.schema.json",
+  "title": "DerivedClaim",
+  "description": "A boolean statement derived from vault data, shared instead of the underlying values.",
+  "type": "object",
+  "required": ["claim_id", "statement", "value", "proof_type", "proof", "issued_at", "valid_until"],
+  "additionalProperties": false,
+  "properties": {
+    "claim_id": {
+      "type": "string",
+      "minLength": 1,
+      "examples": ["passport_valid_6_months"]
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1,
+      "examples": ["expiry_date >= arrival + 6 months"]
+    },
+    "value": {
+      "type": "boolean"
+    },
+    "proof_type": {
+      "type": "string",
+      "enum": ["ed25519-signature", "zk-snark"],
+      "description": "ed25519-signature: attested by the vault owner's key. zk-snark: reserved for zero-knowledge proofs."
+    },
+    "proof": {
+      "type": "string",
+      "description": "Base64 signature or encoded proof."
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

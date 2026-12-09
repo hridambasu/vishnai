@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hridambasu/onchain-v1/main/packages/schemas/src/schemas/page-4-contact-details.schema.json",
+  "title": "ContactDetails",
+  "description": "Page 4 of the application, stored as encrypted vault fields.",
+  "type": "object",
+  "required": ["email", "phone", "address", "city", "country"],
+  "additionalProperties": false,
+  "properties": {
+    "email": {
+      "$ref": "encrypted-field.schema.json"
+    },
+    "phone": {
+      "$ref": "encrypted-field.schema.json"
+    },
+    "address": {
+      "$ref": "encrypted-field.schema.json"
+    },
+    "city": {
+      "$ref": "encrypted-field.schema.json"
+    },
+    "country": {
+      "$ref": "encrypted-field.schema.json"
+    },
+    "postal_code": {
+      "$ref": "encrypted-field.schema.json"
+    }
+  }
+}

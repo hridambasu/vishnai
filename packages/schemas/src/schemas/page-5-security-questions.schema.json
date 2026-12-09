@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hridambasu/onchain-v1/main/packages/schemas/src/schemas/page-5-security-questions.schema.json",
+  "title": "SecurityQuestions",
+  "description": "Page 5 of the application: answers to the security questions. Explanations for \"yes\" answers are encrypted.",
+  "type": "object",
+  "required": ["questions"],
+  "additionalProperties": false,
+  "properties": {
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/SecurityDisclosure"
+      }
+    }
+  },
+  "$defs": {
+    "SecurityDisclosure": {
+      "title": "SecurityDisclosure",
+      "description": "Answer to one security question. A \"yes\" answer must include encrypted details.",
+      "type": "object",
+      "required": ["question_id", "answer"],
+      "additionalProperties": false,
+      "properties": {
+        "question_id": {
+          "type": "string",
+          "minLength": 1,
+          "examples": ["arrested_convicted"]
+        },
+        "answer": {
+          "type": "string",
+          "enum": ["yes", "no"]
+        },
+        "details": {
+          "$ref": "encrypted-field.schema.json"
+        }
+      },
+      "if": {
+        "properties": {
+          "answer": {
+            "const": "yes"
+          }
+        }
+      },
+      "then": {
+        "required": ["details"],
+        "properties": {
+          "details": true
+        }
+      }
+    }
+  }
+}

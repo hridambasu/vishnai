@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hridambasu/onchain-v1/main/packages/schemas/src/schemas/uploaded-document.schema.json",
+  "title": "UploadedDocument",
+  "description": "A supporting document held in the authority's vault. Only a storage reference and checksum are recorded here.",
+  "type": "object",
+  "required": ["document_id", "document_type", "storage_ref", "checksum", "uploaded_at"],
+  "additionalProperties": false,
+  "properties": {
+    "document_id": {
+      "type": "string",
+      "minLength": 1,
+      "examples": ["passport_bio"]
+    },
+    "document_type": {
+      "type": "string",
+      "enum": ["passport", "photo", "supporting"]
+    },
+    "storage_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque reference, e.g. an IPFS CID of the encrypted document.",
+      "examples": ["ipfs://bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi"]
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "SHA-256 of the encrypted document."
+    },
+    "uploaded_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

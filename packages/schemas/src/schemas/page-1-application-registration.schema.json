@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hridambasu/onchain-v1/main/packages/schemas/src/schemas/page-1-application-registration.schema.json",
+  "title": "ApplicationRegistration",
+  "description": "Page 1 of the application. Date of birth and email are represented only by commitments.",
+  "type": "object",
+  "required": [
+    "application_id",
+    "visa_service",
+    "passport_type",
+    "nationality",
+    "port_of_arrival",
+    "expected_arrival_date",
+    "dob_commitment",
+    "email_commitment"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "application_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "visa_route": {
+      "type": "string",
+      "enum": ["india_evisa"],
+      "default": "india_evisa",
+      "description": "Which visa programme the form belongs to."
+    },
+    "visa_service": {
+      "type": "string",
+      "enum": ["eTourist", "eBusiness", "eMedical", "eConference", "eMedicalAttendant"]
+    },
+    "passport_type": {
+      "type": "string",
+      "enum": ["ordinary", "diplomatic", "official"]
+    },
+    "nationality": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 3166-1 alpha-3 country code."
+    },
+    "port_of_arrival": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_arrival_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "dob_commitment": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{64}$",
+      "description": "Commitment of the vault's dob field."
+    },
+    "email_commitment": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{64}$",
+      "description": "Commitment of the vault's email field."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

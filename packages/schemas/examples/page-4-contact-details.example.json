@@ -1,0 +1,50 @@
+{
+  "email": {
+    "field_id": "email",
+    "schema_version": "contact.email.v1",
+    "ciphertext": "yLUVXwVRcmetR8Iv7ZFKEPrCXIRdA3EJ2ZaMhanFa9gcBwZEDGKsOZdAv+bMXA/8N+ytjMkSQOv/zrvpPvMIVhToPhwiG8uDU+dBB4Rs794UV2lrVb842JXtZlN7z3WHn+eenolEVNKSZm6fQFU9I6qvYvsZHBi6rIVHbqKq",
+    "iv": "/AVO63CW0UdivKqP",
+    "commitment": "0x9ebf8c2e1c3f37b448ab92272ce45bb65bcfb685f5c392908f83dad21135ccfa",
+    "created_at": "2026-06-01T09:30:00.000Z"
+  },
+  "phone": {
+    "field_id": "phone",
+    "schema_version": "contact.phone.v1",
+    "ciphertext": "AIsOaBimLbfsXe14ITTs21myeWDgBU1hc00SpwvIvwl7GPgPIhkiv5gzYgNAeB7AVbRlTBmrVvlASCNGyH+cgC9vjZFMox2xnam8Y1zWx65Enb2p1/VX0OBD9MOvnsQkMckhZuypZGstHZ5o2IgR+0jzmGJr7bM55ppk",
+    "iv": "A3Yi4F2QuAgtTA7v",
+    "commitment": "0xec72d136d8899f2f8680f79d0c7d7eb904795cdeb420fabd1241c420840920fd",
+    "created_at": "2026-06-01T09:30:00.000Z"
+  },
+  "address": {
+    "field_id": "address",
+    "schema_version": "contact.address.v1",
+    "ciphertext": "k98NTdVHJXIx4F3nEJiPRrFj8Skj/obLac0bSkl/rBL0dUcvf0ycNE5iT4oSqx2d/076T+5wHmpTcH3OYfrfWuwaoZthkIRgmhFg6O6rxsLxtXGD0T+ZoBxFdcPH2BhZVHt0ElkA409PoJHGUjWcIOuuPjcrCJJpJqlA",
+    "iv": "x5eVcyhhEIiMpgez",
+    "commitment": "0x422d25a95e91577e16013ccdfd68f71151b8491613bbff2dd2a564434ed100fc",
+    "created_at": "2026-06-01T09:30:00.000Z"
+  },
+  "city": {
+    "field_id": "city",
+    "schema_version": "contact.city.v1",
+    "ciphertext": "ocA0k2MAevRlg3e1Zk+yJ1qLvB/K7459KpFkqEjMo7r8xxxRV8XsmRMeJJ9wElqmHsdkLV0+THcjIPHhg2mPpamjVVB4ogP9gfWPWenTdc3HyQ/heKgjLAU+KZg9ybWWXFfbv0zM/LCDobox/lGkXCLUHqU=",
+    "iv": "DpL4JjN9PuNDerae",
+    "commitment": "0x889fadd641a530d860ffa6320fc2add6987ec54edbc0b7e5300dcd1320924378",
+    "created_at": "2026-06-01T09:30:00.000Z"
+  },
+  "country": {
+    "field_id": "country",
+    "schema_version": "contact.country.v1",
+    "ciphertext": "JVw8jHcCuMlVBlCEdWHzze/6rESQaHkOv/X7upkgQipBUYrIxozC1HOiKTg62sdudXlaL6lKqlB5d7kJhj2rCIe1WVDDYxaaoLXI2E1TfNiGN3aGRoPkcB1JdabMQx1/BBo9ehLg34zwSMx0NxnorpQ=",
+    "iv": "DnHnbRmV+bpKCh9Q",
+    "commitment": "0xcc855b60c68d25d918d83fc12c1cdd2418d7fe418cd052fcd7e15fd15c0cbae5",
+    "created_at": "2026-06-01T09:30:00.000Z"
+  },
+  "postal_code": {
+    "field_id": "postal_code",
+    "schema_version": "contact.postal_code.v1",
+    "ciphertext": "TREZXR6s6Fom1Xj++FMvuIPElzQTBrHw/bvriX9koGt25g9xnZ/36dY6mFj+ITQx+yBo9vF3njzGKHRBzU4oAFAtpcvcYov9W9WNWeclKNyOri5PQwINR7sAZoyIvpqMKD41AcRU+aIncRnCWTLLz+VNQncMtg==",
+    "iv": "Pcodz7fYPnPZtdr7",
+    "commitment": "0xc0241fd3856c8d725b8f426083d28b958ee18a1f25bcb01ca168692f0f122129",
+    "created_at": "2026-06-01T09:30:00.000Z"
+  }
+}

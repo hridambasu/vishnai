@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hridambasu/onchain-v1/main/packages/schemas/src/schemas/encrypted-field.schema.json",
+  "title": "EncryptedField",
+  "description": "One encrypted vault field: AES-256-GCM ciphertext plus a salted keccak256 commitment. The only form in which user data leaves the vault.",
+  "type": "object",
+  "required": ["field_id", "schema_version", "ciphertext", "iv", "commitment", "created_at"],
+  "additionalProperties": false,
+  "properties": {
+    "field_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Field identifier, e.g. passport_number.",
+      "examples": ["passport_number", "dob"]
+    },
+    "schema_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Versioned schema identifier for the plaintext value.",
+      "examples": ["identity.dob.v1"]
+    },
+    "ciphertext": {
+      "type": "string",
+      "contentEncoding": "base64",
+      "description": "AES-256-GCM ciphertext including the 128-bit tag. Seals the value and its commitment salt."
+    },
+    "iv": {
+      "type": "string",
+      "contentEncoding": "base64",
+      "description": "96-bit AES-GCM nonce."
+    },
+    "commitment": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{64}$",
+      "description": "keccak256(utf8(value) || salt), with the 32-byte salt sealed in the ciphertext."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

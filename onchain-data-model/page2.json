@@ -1,7 +1,0 @@
-{
-  "field_id": "surname",
-  "schema": "identity.surname.v1",
-  "ciphertext": "...",
-  "commitment": "hash",
-  "consent_tags": ["india_evisa"]
-}

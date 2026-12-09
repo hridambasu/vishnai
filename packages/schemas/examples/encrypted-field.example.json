@@ -1,0 +1,8 @@
+{
+  "field_id": "dob",
+  "schema_version": "identity.dob.v1",
+  "ciphertext": "XSpGu5ghbp8gaZf+aXssfIDsSQTsITHxMJk5MWB1wo0jf929dNx3eormJZtxZuzjBO3/Xh6Vluw8wl/vTkUmjGcDW7BEiwXY+esNgOn0hB2gXlIyhU0l+OPzxHhS98aCGC+SWc8vzBqwhQfliU9pysvcnTLlY4pm",
+  "iv": "QzBVeaXN1+q083K+",
+  "commitment": "0x5b0d67fa10fd9a0bb2bf605b71781d76d304dd2ee81339c56d2702b178990017",
+  "created_at": "2026-06-01T09:30:00.000Z"
+}

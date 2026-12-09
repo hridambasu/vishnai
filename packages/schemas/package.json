@@ -1,17 +1,40 @@
 {
   "name": "@vault/schemas",
-  "version": "1.0.0",
+  "version": "0.1.0",
+  "private": true,
+  "description": "JSON Schemas (draft 2020-12) for the vault and visa application data model, with generated TypeScript types and an Ajv validator.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./schemas/*": "./src/schemas/*",
+    "./examples/*": "./examples/*"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src/schemas",
+    "examples"
+  ],
   "scripts": {
-    "generate": "ts-node src/generate-types.ts",
-    "build": "npm run generate",
-    "clean": "rm -rf src/generated"
+    "generate": "tsx scripts/generate-types.ts",
+    "build": "pnpm generate && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist src/generated"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
   },
   "devDependencies": {
-    "json-schema-to-typescript": "^15.0.4",
-    "glob": "^13.0.0",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.3.0",
-    "@types/node": "^20.0.0"
+    "@vault/crypto": "workspace:*",
+    "json-schema-to-typescript": "^16.0.0",
+    "tsx": "^4.23.15"
   }
 }
-

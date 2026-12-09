@@ -1,0 +1,35 @@
+{
+  "passport_number": {
+    "field_id": "passport_number",
+    "schema_version": "passport.number.v1",
+    "ciphertext": "BeDWSb1QrDpAO3X+ZeHCkXtIWRmDyTgkt8jnCGPta54WdZ9E9VEBKDqJcODi2AbsZqC6hC9Lj0RDbYY/5dikxsfJRJUK9p4QHmNs4hFZ5g7XlZUdmsr3FeVfyEvd1veV9+pt4wyUowi5N5o1S1YtD3IGVfVzQDQ=",
+    "iv": "Ukt+5IDEOkngscIa",
+    "commitment": "0x01efd184a169bf1dcdff79789be7010cacc0c3281764a534db87e718ce4d069d",
+    "created_at": "2026-06-01T09:30:00.000Z"
+  },
+  "place_of_issue": {
+    "field_id": "passport_place_of_issue",
+    "schema_version": "passport.place_of_issue.v1",
+    "ciphertext": "zrYugI/aUlMNJh63DoMhBtMSlUCf5a7gKJQ1GbQEVrx7stUb8GTLB8CIuduKTEtLi70U9S6LGtSYUrkHhLIQ4528AiJFEUdJ2Ui6wvBevJjV7uUy9Ei+nGuk+R93G5mhcGe71tasNg0nQM2R/Lyh0njMPf0=",
+    "iv": "1eYu4Jxv4GcdHVrg",
+    "commitment": "0x9ed9512ff86a3a76cad6243768814bab08d104b76182229bd7e9d14fdd61c393",
+    "created_at": "2026-06-01T09:30:00.000Z"
+  },
+  "issue_date": {
+    "field_id": "passport_issue_date",
+    "schema_version": "passport.issue_date.v1",
+    "ciphertext": "FXNTappxCVsfq5hNMz9tjlJE14JW7jA60AotC0BVZS+dRm7YUHE6oEiVFbbTJzt/tOT/aSPNNwkZqQ6E80CcbiQ8WiGuFlpl00s7EZtNY3Re/hZEt+fpHgzvHKhj3oixe0pHrFmVpHH6jp94DX7aUn8w6xhntyXR",
+    "iv": "Y92o5R+1Q+z+8wUw",
+    "commitment": "0x72cc6e181f0d31f73323414c7a59758fdaa415d69d7b8ee849eed09fedb393b3",
+    "created_at": "2026-06-01T09:30:00.000Z"
+  },
+  "expiry_date": {
+    "field_id": "passport_expiry_date",
+    "schema_version": "passport.expiry_date.v1",
+    "ciphertext": "RmxccjRRefNlIdXEqaYh4QlqkMw4N+LMIH85LuggVJ7vXsMPwmIUzS7o1DVMN8vFDP38GsbEiLqbX08vutOgwriX0J9DuqMc/g6/nge08xSj3986ZgeLEqa9WKRlWkqLW+7D57BVf3wxqeSCLsvV5hFbQxjrZwbZ",
+    "iv": "U64mjhzzGVxPMj5a",
+    "commitment": "0x02d4c54f4811a0c6633a4adec09b361c942482dc35530cfc9922d0e98e9d91bf",
+    "created_at": "2026-06-01T09:30:00.000Z"
+  },
+  "other_passport_held": false
+}

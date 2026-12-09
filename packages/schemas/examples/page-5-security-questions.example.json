@@ -1,0 +1,20 @@
+{
+  "questions": [
+    {
+      "question_id": "arrested_convicted",
+      "answer": "no"
+    },
+    {
+      "question_id": "refused_entry",
+      "answer": "yes",
+      "details": {
+        "field_id": "refused_entry_details",
+        "schema_version": "security.details.v1",
+        "ciphertext": "Prc3XeRNTdCi/Ibngd3Hq0WZcvzt7ud6pmgfAgxbiD8VtU+XTPUm4vEYYrPohQwdrMMsAhuiAzKv+ylmJ1OLgyzP+aA8CF/Fvw+I/dH6Tt3Ii5dIWJJZ16NjGT3lSx9ZhOgiMAi/YeDA6Dh476i2l6fBsfN9QPaPyW5TeYn2qkpIwxebEOin0JOLeoMW",
+        "iv": "UqNx1JdIanq+39kY",
+        "commitment": "0x6387b1e38e05a454944df451e0cfee3654bd84680667e36b148309734a243688",
+        "created_at": "2026-06-01T09:30:00.000Z"
+      }
+    }
+  ]
+}

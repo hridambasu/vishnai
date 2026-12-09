@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hridambasu/onchain-v1/main/packages/schemas/src/schemas/page-3-passport-details.schema.json",
+  "title": "PassportDetails",
+  "description": "Page 3 of the application, stored as encrypted vault fields.",
+  "type": "object",
+  "required": ["passport_number", "issue_date", "expiry_date", "other_passport_held"],
+  "additionalProperties": false,
+  "properties": {
+    "passport_number": {
+      "$ref": "encrypted-field.schema.json"
+    },
+    "place_of_issue": {
+      "$ref": "encrypted-field.schema.json"
+    },
+    "issue_date": {
+      "$ref": "encrypted-field.schema.json"
+    },
+    "expiry_date": {
+      "$ref": "encrypted-field.schema.json"
+    },
+    "other_passport_held": {
+      "type": "boolean"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hridambasu/onchain-v1/main/packages/schemas/src/schemas/page-2-applicant-details.schema.json",
+  "title": "ApplicantDetails",
+  "description": "Page 2 of the application, stored as encrypted vault fields.",
+  "type": "object",
+  "required": [
+    "surname",
+    "given_names",
+    "gender",
+    "dob",
+    "birth_city",
+    "birth_country",
+    "citizenship_id"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "surname": {
+      "$ref": "encrypted-field.schema.json"
+    },
+    "given_names": {
+      "$ref": "encrypted-field.schema.json"
+    },
+    "previous_name": {
+      "$ref": "encrypted-field.schema.json"
+    },
+    "gender": {
+      "$ref": "encrypted-field.schema.json"
+    },
+    "dob": {
+      "$ref": "encrypted-field.schema.json"
+    },
+    "birth_city": {
+      "$ref": "encrypted-field.schema.json"
+    },
+    "birth_country": {
+      "$ref": "encrypted-field.schema.json"
+    },
+    "citizenship_id": {
+      "$ref": "encrypted-field.schema.json"
+    },
+    "religion": {
+      "$ref": "encrypted-field.schema.json"
+    },
+    "education": {
+      "$ref": "encrypted-field.schema.json"
+    }
+  }
+}

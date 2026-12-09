@@ -1,0 +1,58 @@
+{
+  "surname": {
+    "field_id": "surname",
+    "schema_version": "identity.surname.v1",
+    "ciphertext": "IJs1c45okyd7kqSCjc/yfX9IsGJcPVod5VK/MGcVTOeyZaA34DLPAJ1967Od6qXueh7gTGmO9F73inxieAbOqC/7ZAwTiC3bkpmuWK9ZU+dqVfy7C9b+NgCop3OJZN84bWgifqZEC1mkjsoCdDT8hWk=",
+    "iv": "tvv3Ctsm/YISRY9c",
+    "commitment": "0xd643ab2387b86acf553eb2464cb3e4fa454bf10735a3595de4fa02bc2e0537cf",
+    "created_at": "2026-06-01T09:30:00.000Z"
+  },
+  "given_names": {
+    "field_id": "given_names",
+    "schema_version": "identity.given_names.v1",
+    "ciphertext": "wU4+oVvdMdrek3k8pKmms1YodNdtzaD50PdoF+UxmnoKzXTgSLXcJn75ItJWfQwerKvtOe9XGeJi/kg2ttQueuRyLweGwnW4cJ0fB3tl19OMpnmncK1rWU0iJdA3bCKUFEmSn4SLBSeYdFecC03yAJoB",
+    "iv": "6lzj2U12mbx9IbWb",
+    "commitment": "0x69e56484e21961e41a2cfd6251131284776a6f52bfaff26068ba7039ddebb89b",
+    "created_at": "2026-06-01T09:30:00.000Z"
+  },
+  "gender": {
+    "field_id": "gender",
+    "schema_version": "identity.gender.v1",
+    "ciphertext": "rr6wmttvQCuVBAIl+y/SppdrTw3Hg8uEqzS1+eM+S266dx/Jw2CkILxUh5a4SjhPAKyR11ATJf9HIEA9GvR2/LeONmga7qX3JcqJ1K1J8An8kCU+FV6Ogf5pAXT+YLv2cCYc7EG1eqqpI57R6s6YukCnqVY=",
+    "iv": "58TVFq1QXsPsedC9",
+    "commitment": "0x261a0be3558fd6ab96dbb9c6cd617dc24fdd23c8631127578f8b2c435030a9e4",
+    "created_at": "2026-06-01T09:30:00.000Z"
+  },
+  "dob": {
+    "field_id": "dob",
+    "schema_version": "identity.dob.v1",
+    "ciphertext": "XSpGu5ghbp8gaZf+aXssfIDsSQTsITHxMJk5MWB1wo0jf929dNx3eormJZtxZuzjBO3/Xh6Vluw8wl/vTkUmjGcDW7BEiwXY+esNgOn0hB2gXlIyhU0l+OPzxHhS98aCGC+SWc8vzBqwhQfliU9pysvcnTLlY4pm",
+    "iv": "QzBVeaXN1+q083K+",
+    "commitment": "0x5b0d67fa10fd9a0bb2bf605b71781d76d304dd2ee81339c56d2702b178990017",
+    "created_at": "2026-06-01T09:30:00.000Z"
+  },
+  "birth_city": {
+    "field_id": "birth_city",
+    "schema_version": "identity.birth_city.v1",
+    "ciphertext": "sHN+Bx3PE7sgGVPIyTUUCYAK3ZpiTLKGkdFo7etVbj1fR2gV4G2oTt2/6vrzOQ/8+B4/bwdE468zgSa/JnKdu6f/860TwTig8Be7dAaC6aC7vfxgD9jvmrfVCpPE7Oz2TLWuQTaZEce1jiIFwzETpHfUIkI=",
+    "iv": "3gNIHxnMuD6XVe8r",
+    "commitment": "0x9a465dae1e188ee40d0d1cddc7764b94124fc880866387e0d44a6e7c4c59cfd6",
+    "created_at": "2026-06-01T09:30:00.000Z"
+  },
+  "birth_country": {
+    "field_id": "birth_country",
+    "schema_version": "identity.birth_country.v1",
+    "ciphertext": "mOKYZtCh5LzmNslFPIdcifqLv8fvdy4Eq1rDF2shg0LqaN63/no/C3MMxSwii5+ln1t/Mgcjwunhrbqwwm/0vFlqS4mj+cnlqY5to5uOM5wbN+HQBTmGVvVJtO68TlhJATm4a6A3xfHrdAgtYDSD1Cg=",
+    "iv": "3zapInX/AxFQRBi+",
+    "commitment": "0x70d3dcdaa9b67d628e2c2938ffa94ff1f7ee34bd4702596b7ced72c0d962f511",
+    "created_at": "2026-06-01T09:30:00.000Z"
+  },
+  "citizenship_id": {
+    "field_id": "citizenship_id",
+    "schema_version": "identity.citizenship_id.v1",
+    "ciphertext": "qUSloE55OufLiRUYbDM5ojLXEoHkyACVo2+0myTJM5yMozIJSgPde5lvA+V3Nnb+ltJlC4Oldo2xNvUrALmhH4cnhC9gSp9xjX1+Rm9DsPy7qjAA7bN5qIx6esr9yBVKXpoIvZCKvwPPZheqhxmW5uCORbouDWY=",
+    "iv": "a/QUpbfL5ezwBbRF",
+    "commitment": "0xdf92246f31c9fd0dd3ce5e22937030faf89349a1ab1ccbc114ff822057882820",
+    "created_at": "2026-06-01T09:30:00.000Z"
+  }
+}

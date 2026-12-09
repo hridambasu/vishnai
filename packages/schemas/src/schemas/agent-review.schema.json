@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hridambasu/onchain-v1/main/packages/schemas/src/schemas/agent-review.schema.json",
+  "title": "AgentReview",
+  "description": "Summary produced by the agent for a reviewer: verified claims and document checks, with no personal data.",
+  "type": "object",
+  "required": ["application_id", "claims_verified", "document_quality", "checklist_status"],
+  "additionalProperties": false,
+  "properties": {
+    "application_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "claims_verified": {
+      "type": "object",
+      "description": "Claim ID to result.",
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "examples": [
+        {
+          "age_over_18": true,
+          "passport_valid_6_months": true
+        }
+      ]
+    },
+    "document_quality": {
+      "type": "object",
+      "description": "Document ID to check result.",
+      "additionalProperties": {
+        "type": "string",
+        "enum": ["pass", "fail", "needs_review"]
+      }
+    },
+    "checklist_status": {
+      "type": "string",
+      "enum": ["complete", "incomplete", "needs_review"]
+    }
+  }
+}

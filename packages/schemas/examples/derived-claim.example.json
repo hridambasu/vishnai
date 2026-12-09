@@ -1,0 +1,9 @@
+{
+  "claim_id": "passport_valid_6_months",
+  "statement": "expiry_date >= arrival + 6 months",
+  "value": true,
+  "issued_at": "2026-06-01T09:30:00.000Z",
+  "valid_until": "2026-06-02T09:30:00.000Z",
+  "proof_type": "ed25519-signature",
+  "proof": "FQgF6vpL3fdE89amDpNqMZG+9AycH9NXM2FYF3ldqmVvPsnIcgyx5wAdcJNJOYT2vdQPYc+xCpMjKzS3ehvJBQ=="
+}
