@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      langchain:
+        patterns: ['langchain', '@langchain/*']
+      hardhat:
+        patterns: ['hardhat', '@nomicfoundation/*']
+      lint:
+        patterns: ['eslint', '@eslint/*', 'typescript-eslint', 'prettier*', 'globals']
+    open-pull-requests-limit: 10
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -1,18 +1,16 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "pipeline": {
+  "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+      "outputs": ["dist/**", "src/generated/**", "artifacts/**", "cache/**", "types/**"]
     },
-    "dev": {
-      "cache": false,
-      "persistent": true
-    },
-    "lint": {
+    "typecheck": {
+      "dependsOn": ["^build", "build"],
       "outputs": []
     },
     "test": {
+      "dependsOn": ["^build", "build"],
       "outputs": []
     },
     "clean": {
@@ -20,4 +18,3 @@
     }
   }
 }
-
