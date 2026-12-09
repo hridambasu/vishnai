@@ -11,6 +11,15 @@ updates:
         patterns: ['hardhat', '@nomicfoundation/*']
       lint:
         patterns: ['eslint', '@eslint/*', 'typescript-eslint', 'prettier*', 'globals']
+    ignore:
+      # The compiler is pinned to match hardhat.config.ts; bump both together by hand.
+      - dependency-name: solc
+      # Node types follow the supported Node major (see .nvmrc).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+      # typescript-eslint supports TypeScript < 6.1; move majors together by hand.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     open-pull-requests-limit: 10
 
   - package-ecosystem: github-actions
