@@ -1,0 +1,23 @@
+{
+  "name": "@vault/examples",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Runnable examples for the onchain-v1 packages.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "quickstart": "tsx src/quickstart.ts",
+    "agent": "tsx --env-file-if-exists=../.env src/agent.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx src/quickstart.ts"
+  },
+  "dependencies": {
+    "@langchain/openai": "^1.8.7",
+    "@vault/agent": "workspace:*",
+    "@vault/crypto": "workspace:*",
+    "@vault/vault-client": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}
