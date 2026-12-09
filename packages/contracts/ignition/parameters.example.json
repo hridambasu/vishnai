@@ -1,0 +1,8 @@
+{
+  "OnchainVisa": {
+    "applicationFee": "10000000000000000n",
+    "minimumStake": "1000000000000000000000n",
+    "slashBps": 1000,
+    "unstakeCooldown": "604800n"
+  }
+}

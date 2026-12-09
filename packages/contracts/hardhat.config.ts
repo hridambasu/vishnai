@@ -1,31 +1,36 @@
-import { HardhatUserConfig } from "hardhat/config";
-import "@nomicfoundation/hardhat-toolbox";
+import { createRequire } from 'node:module';
 
-const config: HardhatUserConfig = {
+import hardhatToolboxMochaEthers from '@nomicfoundation/hardhat-toolbox-mocha-ethers';
+import { defineConfig } from 'hardhat/config';
+
+const require = createRequire(import.meta.url);
+
+/**
+ * The compiler is pinned through the `solc` npm package, so builds are
+ * reproducible and need no compiler download. Set SOLC_PATH to use a native
+ * solc binary of the same version instead (faster).
+ */
+const SOLC_VERSION = '0.8.28';
+const solcPath = process.env.SOLC_PATH || require.resolve('solc/soljson.js');
+
+export default defineConfig({
+  plugins: [hardhatToolboxMochaEthers],
   solidity: {
-    version: "0.8.20",
+    version: SOLC_VERSION,
+    path: solcPath,
     settings: {
-      optimizer: {
-        enabled: true,
-        runs: 200,
-      },
-    },
-  },
-  networks: {
-    hardhat: {
-      chainId: 1337,
-    },
-    localhost: {
-      url: "http://127.0.0.1:8545",
-    },
+      evmVersion: 'cancun',
+      optimizer: { enabled: true, runs: 200 }
+    }
   },
   paths: {
-    sources: "./src",
-    tests: "./test",
-    cache: "./cache",
-    artifacts: "./artifacts",
+    sources: './src',
+    tests: { mocha: './test' }
   },
-};
-
-export default config;
-
+  networks: {
+    localhost: {
+      type: 'http',
+      url: 'http://127.0.0.1:8545'
+    }
+  }
+});
