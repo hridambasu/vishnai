@@ -1,126 +1,123 @@
-/*
-IPFS Adapter for Decentralized Storage
+import type { EncryptedField } from '@vault/crypto';
 
-Stores encrypted fields on IPFS via Pinata pinning service.
-Returns Content Identifiers (CIDs) for on-chain references.
-*/
+import type { StorageAdapter } from './StorageAdapter.js';
 
-import { StorageAdapter } from './StorageAdapter';
-import { EncryptedField } from '@vault/crypto';
-
-export interface IPFSConfig {
-  pinataApiKey: string;
-  pinataSecretApiKey: string;
-  gatewayUrl?: string; // Optional IPFS gateway URL
+export interface IPFSAdapterOptions {
+  /** Pinata API JWT (Bearer token). */
+  pinataJwt: string;
+  /** Gateway used for reads. Defaults to the public Pinata gateway. */
+  gatewayUrl?: string;
+  /** Pinata API base URL. */
+  apiUrl?: string;
+  /** Existing `fieldId → CID` index, e.g. restored from {@link IPFSAdapter.exportIndex}. */
+  index?: Record<string, string>;
+  /** `fetch` implementation. Defaults to the global `fetch`. */
+  fetch?: typeof fetch;
 }
 
+const DEFAULT_API_URL = 'https://api.pinata.cloud';
+const DEFAULT_GATEWAY_URL = 'https://gateway.pinata.cloud/ipfs/';
+
+/**
+ * Stores encrypted fields on IPFS through the Pinata pinning service.
+ *
+ * IPFS is content-addressed, so the adapter keeps a `fieldId → CID` index.
+ * The index is held in memory; persist it with {@link exportIndex} (or anchor
+ * the CIDs on-chain) to find the fields again later.
+ */
 export class IPFSAdapter implements StorageAdapter {
-  private pinataApiKey: string;
-  private pinataSecretApiKey: string;
-  private gatewayUrl: string;
-  private cidMap: Map<string, string> = new Map(); // fieldId -> CID
+  readonly #jwt: string;
+  readonly #apiUrl: string;
+  readonly #gatewayUrl: string;
+  readonly #fetch: typeof fetch;
+  readonly #index: Map<string, string>;
 
-  constructor(config: IPFSConfig) {
-    this.pinataApiKey = config.pinataApiKey;
-    this.pinataSecretApiKey = config.pinataSecretApiKey;
-    this.gatewayUrl = config.gatewayUrl || 'https://gateway.pinata.cloud/ipfs/';
-  }
-
-  private async pinataRequest(
-    endpoint: string,
-    options: RequestInit = {}
-  ): Promise<Response> {
-    const url = `https://api.pinata.cloud${endpoint}`;
-    const headers = {
-      'pinata_api_key': this.pinataApiKey,
-      'pinata_secret_api_key': this.pinataSecretApiKey,
-      ...options.headers
-    };
-
-    return fetch(url, {
-      ...options,
-      headers
-    });
+  constructor(options: IPFSAdapterOptions) {
+    this.#jwt = options.pinataJwt;
+    this.#apiUrl = (options.apiUrl ?? DEFAULT_API_URL).replace(/\/+$/, '');
+    const gateway = options.gatewayUrl ?? DEFAULT_GATEWAY_URL;
+    this.#gatewayUrl = gateway.endsWith('/') ? gateway : `${gateway}/`;
+    this.#fetch = options.fetch ?? globalThis.fetch.bind(globalThis);
+    this.#index = new Map(Object.entries(options.index ?? {}));
   }
 
   async put(field: EncryptedField): Promise<void> {
-    // Convert field to JSON and create a File-like object
-    const fieldJson = JSON.stringify(field);
-    const blob = new Blob([fieldJson], { type: 'application/json' });
-    const formData = new FormData();
-    formData.append('file', blob, `${field.field_id}.json`);
+    const form = new FormData();
+    form.append(
+      'file',
+      new Blob([JSON.stringify(field)], { type: 'application/json' }),
+      `${field.field_id}.json`
+    );
+    form.append('pinataMetadata', JSON.stringify({ name: `vault-field:${field.field_id}` }));
 
-    // Pin to IPFS
-    const response = await this.pinataRequest('/pinning/pinFileToIPFS', {
-      method: 'POST',
-      body: formData
-    });
-
-    if (!response.ok) {
-      throw new Error(`Failed to pin to IPFS: ${response.statusText}`);
+    const response = await this.#api('/pinning/pinFileToIPFS', { method: 'POST', body: form });
+    const result = (await response.json()) as { IpfsHash?: unknown };
+    if (typeof result.IpfsHash !== 'string') {
+      throw new Error('Pinata response did not include an IPFS hash');
     }
 
-    const result = await response.json();
-    const cid = result.IpfsHash;
-    this.cidMap.set(field.field_id, cid);
+    const previous = this.#index.get(field.field_id);
+    this.#index.set(field.field_id, result.IpfsHash);
+    if (previous !== undefined && previous !== result.IpfsHash) {
+      await this.#unpin(previous);
+    }
   }
 
   async get(fieldId: string): Promise<EncryptedField | null> {
-    const cid = this.cidMap.get(fieldId);
-    if (!cid) {
-      return null;
-    }
+    const cid = this.#index.get(fieldId);
+    if (cid === undefined) return null;
 
-    // Fetch from IPFS gateway
-    const url = `${this.gatewayUrl}${cid}`;
-    const response = await fetch(url);
-
+    const response = await this.#fetch(`${this.#gatewayUrl}${cid}`);
     if (!response.ok) {
-      throw new Error(`Failed to fetch from IPFS: ${response.statusText}`);
+      throw new Error(
+        `Failed to fetch ${cid} from IPFS: ${response.status} ${response.statusText}`
+      );
     }
-
-    const field: EncryptedField = await response.json();
+    const field = (await response.json()) as EncryptedField;
+    if (field.field_id !== fieldId) {
+      throw new Error(`CID ${cid} does not contain field "${fieldId}"`);
+    }
     return field;
   }
 
   async delete(fieldId: string): Promise<void> {
-    const cid = this.cidMap.get(fieldId);
-    if (!cid) {
-      return;
-    }
-
-    // Unpin from Pinata
-    await this.pinataRequest('/pinning/unpin', {
-      method: 'DELETE',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ ipfs_pin_hash: cid })
-    });
-
-    this.cidMap.delete(fieldId);
+    const cid = this.#index.get(fieldId);
+    if (cid === undefined) return;
+    await this.#unpin(cid);
+    this.#index.delete(fieldId);
   }
 
   async list(): Promise<string[]> {
-    return Array.from(this.cidMap.keys());
+    return [...this.#index.keys()];
   }
 
-  /**
-   * Get the IPFS CID for a field
-   * @param fieldId - The field ID
-   * @returns The IPFS CID or null if not found
-   */
-  async getCID(fieldId: string): Promise<string | null> {
-    return this.cidMap.get(fieldId) ?? null;
+  /** Returns the CID for a field, or `null`. */
+  getCID(fieldId: string): string | null {
+    return this.#index.get(fieldId) ?? null;
   }
 
-  /**
-   * Pin an existing CID (for syncing from other sources)
-   * @param fieldId - The field ID
-   * @param cid - The IPFS CID
-   */
-  async setCID(fieldId: string, cid: string): Promise<void> {
-    this.cidMap.set(fieldId, cid);
+  /** Records the CID of a field pinned elsewhere. */
+  setCID(fieldId: string, cid: string): void {
+    this.#index.set(fieldId, cid);
+  }
+
+  /** Returns a copy of the `fieldId → CID` index for persistence. */
+  exportIndex(): Record<string, string> {
+    return Object.fromEntries(this.#index);
+  }
+
+  async #unpin(cid: string): Promise<void> {
+    await this.#api(`/pinning/unpin/${encodeURIComponent(cid)}`, { method: 'DELETE' });
+  }
+
+  async #api(path: string, init: RequestInit): Promise<Response> {
+    const response = await this.#fetch(`${this.#apiUrl}${path}`, {
+      ...init,
+      headers: { ...init.headers, Authorization: `Bearer ${this.#jwt}` }
+    });
+    if (!response.ok) {
+      throw new Error(`Pinata request ${path} failed: ${response.status} ${response.statusText}`);
+    }
+    return response;
   }
 }
-
