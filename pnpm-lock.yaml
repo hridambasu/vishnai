@@ -37,13 +37,13 @@ importers:
         version: 8.75.0(eslint@10.16.0)(typescript@6.0.3)
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.7)(vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 5.1.2(@types/node@22.20.7)(vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.16))
 
   examples:
     dependencies:
       '@langchain/openai':
         specifier: ^1.8.7
-        version: 1.8.7(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(undici@7.30.5)(ws@8.23.1)
+        version: 1.8.7(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))(undici@7.30.5)(ws@8.23.2)
       '@vault/agent':
         specifier: workspace:*
         version: link:../packages/agent
@@ -62,7 +62,7 @@ importers:
     dependencies:
       '@langchain/core':
         specifier: ^1.5.3
-        version: 1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
+        version: 1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
       '@vault/crypto':
         specifier: workspace:*
         version: link:../crypto
@@ -71,7 +71,7 @@ importers:
         version: link:../vault-client
       langchain:
         specifier: ^1.6.11
-        version: 1.6.11(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
+        version: 1.6.11(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -84,19 +84,19 @@ importers:
     devDependencies:
       '@nomicfoundation/hardhat-ethers':
         specifier: ^4.2.3
-        version: 4.2.3(hardhat@3.24.0)
+        version: 4.2.3(hardhat@3.25.0)
       '@nomicfoundation/hardhat-ethers-chai-matchers':
-        specifier: ^3.0.13
-        version: 3.0.13(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.24.0))(chai@6.3.0)(ethers@6.17.0)(hardhat@3.24.0)
+        specifier: ^3.0.14
+        version: 3.0.14(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.25.0))(chai@6.3.0)(ethers@6.17.0)(hardhat@3.25.0)
       '@nomicfoundation/hardhat-ignition':
-        specifier: ^3.1.10
-        version: 3.1.10(@nomicfoundation/hardhat-verify@3.1.5(hardhat@3.24.0))(hardhat@3.24.0)
+        specifier: ^3.1.11
+        version: 3.1.11(@nomicfoundation/hardhat-verify@3.1.5(hardhat@3.25.0))(hardhat@3.25.0)
       '@nomicfoundation/hardhat-network-helpers':
         specifier: ^3.0.12
-        version: 3.0.12(hardhat@3.24.0)
+        version: 3.0.12(hardhat@3.25.0)
       '@nomicfoundation/hardhat-toolbox-mocha-ethers':
         specifier: ^4.0.0
-        version: 4.0.0(031d28223f5308f4549a9165d7f0834e)
+        version: 4.0.0(cfea56105cd3a3b34f59442f871f728f)
       '@types/chai':
         specifier: ^5.2.3
         version: 5.2.3
@@ -113,8 +113,8 @@ importers:
         specifier: ^6.17.0
         version: 6.17.0
       hardhat:
-        specifier: ^3.24.0
-        version: 3.24.0
+        specifier: ^3.25.0
+        version: 3.25.0
       mocha:
         specifier: ^12.0.3
         version: 12.0.3
@@ -189,24 +189,28 @@ packages:
     engines: {node: '>=20'}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
   '@bytecodealliance/jco-node-fs-linux-arm64-musl@0.3.2':
     resolution: {integrity: sha512-JblDiwD7+Y+w0d/tjaNDX4QdGvh5lyuDc+S/jDeT7sYA1caA9yiwIjLa8PC/lm2xudqSxD+Cuy4AosXvl+qI0g==}
     engines: {node: '>=20'}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
   '@bytecodealliance/jco-node-fs-linux-x64-gnu@0.3.2':
     resolution: {integrity: sha512-6FzmHoLOsa6b4X9AuFLsvlpNF66Dt4sRRftZHaT1I1pYzCWrJkkpgNJhRXxf67ZPmOwBZJT4dan/g752Rx4xRw==}
     engines: {node: '>=20'}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   '@bytecodealliance/jco-node-fs-linux-x64-musl@0.3.2':
     resolution: {integrity: sha512-SbAJG2PDV8YAHBESHU9sVSckOitJyvlezdF4CGP5/mOp01JnijVkLVXzGK62yVSfa5TpAybbSd1rk+v36NAW/Q==}
     engines: {node: '>=20'}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
   '@bytecodealliance/jco-node-fs-win32-arm64-msvc@0.3.2':
     resolution: {integrity: sha512-nUWYdFysRQJGsIOCk0KAYN2smkNYiHG7rZ7m+0ZXqP+5wqWxKEjkDsORwXiBjdaWFLVww0anZ3SBxrju6P7hXQ==}
@@ -575,57 +579,64 @@ packages:
     resolution: {integrity: sha512-X5XaVWZIBCT7HHZGm5I7ZQXDwLG+bGXuSrMQAW+7Zvl87h1kmc1ZB1VSRJcpUfoUrGQp4Fkoxm5kZ+Ms+aW+eA==}
     engines: {node: '>= 20.19.0'}
 
-  '@nomicfoundation/edr-darwin-arm64@0.26.0':
-    resolution: {integrity: sha512-FgK0BmUtWXX6K16I41hgS6s3MXxFxMRWZIbP1iWbKzYNSP2k5ukYatLiUWZefCBfm2krKBMhm0RKEzBc6+p+jw==}
+  '@nomicfoundation/edr-darwin-arm64@0.27.2':
+    resolution: {integrity: sha512-iGoJHVU3U+X9lezto6bsiFeHKCy2SdjRo01ZyHxhzvq91P8hF5OpIZxtRtW3blNbFnzAq/BJXuAxNnCqpgJLFw==}
     engines: {node: '>= 22'}
     cpu: [arm64]
     os: [darwin]
 
-  '@nomicfoundation/edr-darwin-x64@0.26.0':
-    resolution: {integrity: sha512-19JR69RN/ey5ACVG/q88vA2IGRES3pqVNwTjcP78Ekc//AtxfBuxD1kTRKuYv5ikfAGhhGKjzakcCNt5cXQ7lg==}
+  '@nomicfoundation/edr-darwin-x64@0.27.2':
+    resolution: {integrity: sha512-WWYwlse79IFdlB2NgzNebV33pYID4l830dJO7Hv+x0lC88cBTaUBmSbuHQDDzrFqmt67UI0J8WphPwl1s+TbCA==}
     engines: {node: '>= 22'}
     cpu: [x64]
     os: [darwin]
 
-  '@nomicfoundation/edr-linux-arm64-gnu@0.26.0':
-    resolution: {integrity: sha512-oQAuKsfQEzrQ7pRvCRvr3nb5xTL/z3ODk/T9J6qr6GvCsCX9Kj5OvpyQmCYTGJktWhOSeWdg3V53EDLU6U9BzA==}
+  '@nomicfoundation/edr-linux-arm64-gnu@0.27.2':
+    resolution: {integrity: sha512-dFK2YxYZ9e9KwoFQyR9GEMP/SWYDspXC0gXupjlED+tXUk2Mj84vw+pVErHYJHZnRhxPvFo85FeXsXlTivuKIQ==}
     engines: {node: '>= 22'}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
-  '@nomicfoundation/edr-linux-arm64-musl@0.26.0':
-    resolution: {integrity: sha512-Dx5SxM4R3UWaSRNZEjS2Q/DzDSThj33tWg3IplJPRsiuONKqUK6puHBzXLFnOJqUjYzI3P6uRy4xWzW8BjBfcw==}
+  '@nomicfoundation/edr-linux-arm64-musl@0.27.2':
+    resolution: {integrity: sha512-F/lFDj1pM58WuF6Y1eb2kXPo6X/Sd7s0hnfViyHbAk0pDUVF9+XmEE1T1mSkn2278GwTH8FLtPTeRS6OVDQs1Q==}
     engines: {node: '>= 22'}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
-  '@nomicfoundation/edr-linux-x64-gnu@0.26.0':
-    resolution: {integrity: sha512-9Mh3Niq/CzVQOebB67z+dVFtlrQTggdvTD0V1hgpyjC1STKDXq06JzIoklbCbDoPXXzXteWa8iUhnwjeB49COw==}
+  '@nomicfoundation/edr-linux-x64-gnu@0.27.2':
+    resolution: {integrity: sha512-i6ppEcbqDp3qxr2zmOs25pJH3RiF+A/yqEE+2tkxzFZ7Lf0+UWkzbPpZ/J6PgQYrhDfsuGGqniAuc0Q+4n9WYQ==}
     engines: {node: '>= 22'}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
-  '@nomicfoundation/edr-linux-x64-musl@0.26.0':
-    resolution: {integrity: sha512-/IX6Dt8YROp0lX8URcLkWrhxdTLMi8eZZTdp1AQf6hFwW1Q72epKCrz86pscfyhVrX33ccYWiDe1PlxRFQAj4Q==}
+  '@nomicfoundation/edr-linux-x64-musl@0.27.2':
+    resolution: {integrity: sha512-PWJCUN7DKh/iA8LTBGZwEXliqDD8ge2SG0auA+cIEc4q6ABprmONHlRmpw81rFKkwcxResNswwUO3IJpE74dfQ==}
     engines: {node: '>= 22'}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
-  '@nomicfoundation/edr-win32-x64-msvc@0.26.0':
-    resolution: {integrity: sha512-Fqnpqf2z4GKyXDWqJfDYUYyDsWkuLCJ0cdJ7t93OT3A5PooNixtpI8um9HM8yHkqxPeel9Ruy8vvcIcBEXgoIw==}
+  '@nomicfoundation/edr-win32-x64-msvc@0.27.2':
+    resolution: {integrity: sha512-LC6BHPtRq93cnbE+9z7hr7JPGGH8YnESX2sDCMGtPtpwpL0+0K9qYy4czupRN1j6HSrqJoj+VLrhjCLt2LbqGg==}
     engines: {node: '>= 22'}
     cpu: [x64]
     os: [win32]
 
-  '@nomicfoundation/edr@0.26.0':
-    resolution: {integrity: sha512-KRsXuAejPwkOYfuoTYpEJzIvzjbqwXrHcEzUJCKe2I4qz3uZ2/9rY0l25rA+yLf4oGMCKlXfuORKmzZHWsPZAg==}
+  '@nomicfoundation/edr@0.27.2':
+    resolution: {integrity: sha512-pX2BrOZNmnedBVANJjNFDFPHf9H549SSqt2JHM6vttPvDM686QY5NuIubL3UwVMHRBwQgD90Dv4CZ/txvXtXfw==}
     engines: {node: '>= 22'}
 
   '@nomicfoundation/hardhat-errors@3.1.6':
     resolution: {integrity: sha512-tp0hCZWso5EBS3ZeigCtEnYeT18aX+/46eOay8heIPR+lisMEmi1KKj3y4mmMwZDWBNhL7hLqQew3J2438xJqw==}
 
-  '@nomicfoundation/hardhat-ethers-chai-matchers@3.0.13':
-    resolution: {integrity: sha512-1YS8M0dByQX6rKbEZj7m1N+zbPaIRw1FiurYPzJDBkTDFTUN+iywkG9S9GctxBQMJrhZLWkAcnJ4bkN45fHRJA==}
+  '@nomicfoundation/hardhat-errors@3.3.0':
+    resolution: {integrity: sha512-PLPpqPUOL8D0RbRmB4I0NUdZxqKZkB5V/td6LCBY7oxCqIwIk/Zh5q3QfMTRaeb7Z2ZmVTxMVNRR6fLhvWQuoA==}
+
+  '@nomicfoundation/hardhat-ethers-chai-matchers@3.0.14':
+    resolution: {integrity: sha512-skvMsKD2DB2QQf3GvHxF5/U9OM1Az29k2t0q5qrj/pOBotO+ZN5kEq6R2giuXb1bryXhqfdtwpeUyHQNk67ygA==}
     peerDependencies:
       '@nomicfoundation/hardhat-ethers': ^4.0.7
       chai: '>=5.1.2 <7'
@@ -647,8 +658,8 @@ packages:
       ethers: ^6.14.0
       hardhat: ^3.8.0
 
-  '@nomicfoundation/hardhat-ignition@3.1.10':
-    resolution: {integrity: sha512-NziD30Ky0tpyhwUDPGMnws/BN25PSDrjo5aRm7opaXw/nblBAwh12/q++mX8pGEyORRDBnoHNfe9svhn1LtOqQ==}
+  '@nomicfoundation/hardhat-ignition@3.1.11':
+    resolution: {integrity: sha512-l6XhXsOOI4puOZBtiZVaJZlHYfcV28rNrr24d3SWhQCR7UY2MGlZ/FI/YSGYHopxaEyoKNecVS3rTnm7pcONbg==}
     peerDependencies:
       '@nomicfoundation/hardhat-verify': ^3.0.0
       hardhat: ^3.8.0
@@ -697,6 +708,9 @@ packages:
   '@nomicfoundation/hardhat-utils@5.3.0':
     resolution: {integrity: sha512-FBnklEGRjyGIBcXzgai4q7H6SdkMlMJenMPM1iJATa0mU2gGL/kton0qnJyJ3elXCUY2OMT+cVZbelbNTjOYKg==}
 
+  '@nomicfoundation/hardhat-utils@5.4.0':
+    resolution: {integrity: sha512-YdB0VbhQ21xqHXerrf6qUcwJx6OJZIFKHZMhJRYrxmR4QfqEaxwmcr1P94/7M31qxNsjDS8CiiXRjJU/lNJpgA==}
+
   '@nomicfoundation/hardhat-vendored@3.0.4':
     resolution: {integrity: sha512-RO8Otj1FvRvxJmXzkxh1vTwK/+cqSVPYLqY6RrWkmzHEEcxnAwAFsBYdW7xyTEyW/pVbSSNd2gs3aoGdGZaoNA==}
 
@@ -710,8 +724,8 @@ packages:
     peerDependencies:
       zod: ^3.23.8
 
-  '@nomicfoundation/ignition-core@3.1.12':
-    resolution: {integrity: sha512-9RfIVEX7GuNDgld1IitIeeC6sLuPX5apzRa8ggeeY6yz5M/4jr63Yx/BHwG9wBB7RRKfJstZ8tvQwwiBNfcuYw==}
+  '@nomicfoundation/ignition-core@3.1.13':
+    resolution: {integrity: sha512-+j3WGhF5ExIv0mO2wDetYwN6ZK8nKsOtRrhF2LjL/3orGatudvHIDkMR8Q+lw5Fox5XqRFVJzJoUWoYPAjfdZw==}
 
   '@nomicfoundation/ignition-ui@3.2.0':
     resolution: {integrity: sha512-g80WvoQ08Up5BXKN58EozbVCyWKvENrJsd6sLAggNkOZHtkqVWSveUPfb/bQhsVfkQJTwq6W7+dSxffjoLHG7Q==}
@@ -798,36 +812,42 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
   '@rolldown/binding-linux-arm64-musl@1.4.0':
     resolution: {integrity: sha512-m82cq/8eVjEwNHiqY50PWlMUH7H41PJVuj4B5i6oHjRLvst5uelqfE4ssd+pOcRW0bFn4cyzZ50gXimZghlwSg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
   '@rolldown/binding-linux-ppc64-gnu@1.4.0':
     resolution: {integrity: sha512-PE0c4F0YSFEu8Ce0QnCoI63gtFQqT2WrJM2PGN3lcR0iXL6CNLMx9h2NrGf4nOWurIvjKBUx8SJ0ol11jNvj+Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
+    libc: [glibc]
 
   '@rolldown/binding-linux-s390x-gnu@1.4.0':
     resolution: {integrity: sha512-dZdyz6Jopus+HPoGUnFu+y2zJoBdueWw+WV1B3nOaKi//sUnxp6gjLNYlb/srfPnFR/aSX4n3JbdhclzZgDRDA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [s390x]
     os: [linux]
+    libc: [glibc]
 
   '@rolldown/binding-linux-x64-gnu@1.4.0':
     resolution: {integrity: sha512-ORhO42q6+vHmpu9jns2WB3WoBYGLJLJYqtFJLRow0J+WqdGls0W6WTfYIPS6U0/j4JRzkcdH/KEAi1Pa83mcjQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   '@rolldown/binding-linux-x64-musl@1.4.0':
     resolution: {integrity: sha512-7vfFdVAExGFf2Kh9RDJKtID/M/p/BDohXjWXHonANmFu+cPgYqpTFjsm7KgBkKnBo1LYcz4yTn1QISl+W9GGzw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
   '@rolldown/binding-openharmony-arm64@1.4.0':
     resolution: {integrity: sha512-xR9cPk5OrPYlvVfbnI9VdomeeGweeuVAlcZ+KepplkhRkmG3+ySWW7tAvdPCfH0qXprZUSYUrK5zeGH8/YsyEw==}
@@ -1311,6 +1331,10 @@ packages:
     resolution: {integrity: sha512-dn8YBkGiKgFpSyBywebzp7gOG/gTOTTxuFVTyaTM8QtDwUimT/vB5CIOhXYO7abvEXQ5yUAInd79VT7XFNcpcw==}
     engines: {node: '>=6.0.0'}
 
+  fast-equals@6.4.4:
+    resolution: {integrity: sha512-/vnng5tjhhCKynETvbDGPQi8hYr1owoZLZZTjQ9+xnTKC55Fhz1MQBo79O4vyaFI3kR8AfkN1BpLpGq8LGPkkQ==}
+    engines: {node: '>=6.0.0'}
+
   fast-json-stable-stringify@2.1.0:
     resolution: {integrity: sha512-lhd/wF+Lk98HZoTCtlVraHtfh5XYijIjalXck7saUtuanSDyLMxnHhSXEDJqHxD7msR8D0uCmqlkwjCV8xvwHw==}
 
@@ -1391,8 +1415,8 @@ packages:
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
 
-  hardhat@3.24.0:
-    resolution: {integrity: sha512-LWzNK/llsppoawepTvqeT8rrcFhpRhR0cTK3xfnEptKOiqansj1tCG//k80qx9F2WhTKCI6cLOaQtSdbZ7lvwQ==}
+  hardhat@3.25.0:
+    resolution: {integrity: sha512-gmT20r+lCBzJR5R6au5Vo5ytOy7b+gb1s/xZBTsh3Hka2ijf4+dB1J8/H66LR3JjbFep2qAXH+MA+MEJBvD+Kg==}
     hasBin: true
 
   has-flag@3.0.0:
@@ -1424,8 +1448,8 @@ packages:
     resolution: {integrity: sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==}
     engines: {node: '>= 4'}
 
-  immer@11.2.10:
-    resolution: {integrity: sha512-pzANBj+0A9u+prdhBJ14DVi44vCvVUQzBa8DKt6I0AMCokPHtt722BK9IX5bFC70xUSU9TnzLRIJLTGqIzjEFw==}
+  immer@11.2.14:
+    resolution: {integrity: sha512-Xujh/D+NWN1mM/eJb30ASOOTrI74DA6BV+SdkvfeIvHt8Pk70h0lP5l4LRIvBcEujxbw7LbVTFvcxgGg6pgvKA==}
 
   imurmurhash@0.1.4:
     resolution: {integrity: sha512-JmXMZ6wuvDmLiHEml9ykzqO6lwFbof0GG4IkcGaENdCRDDmMVnny7s5HsIgHCbaq0w2MyPhDqkhTUgS2LU2PHA==}
@@ -1583,24 +1607,28 @@ packages:
     engines: {node: '>= 12.0.0'}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
   lightningcss-linux-arm64-musl@1.33.0:
     resolution: {integrity: sha512-yiO5ROMuYQgXbC60yjZU5CYSFZGKXL0HFATXt9mHJn1+zW55oCtMI9NfcVhYLMFDL7gV7oBPon/EmMMGg2OvtQ==}
     engines: {node: '>= 12.0.0'}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
   lightningcss-linux-x64-gnu@1.33.0:
     resolution: {integrity: sha512-ar+Ju7LmcN0Jo4FpL4hpFybwNG9/3A/Br5KW2n2jyODg3MEZXaDYADdemoNS+BDNfMgKvylJLj4S5tyRActuAg==}
     engines: {node: '>= 12.0.0'}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   lightningcss-linux-x64-musl@1.33.0:
     resolution: {integrity: sha512-RYiYbkokw0trfKqqzfF55lginwEPrD3OJDfTuJzFs1MK6iFnDenaz1fqLLtX4ITG3OktJQXOeTaw1awrBAlZPw==}
     engines: {node: '>= 12.0.0'}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
   lightningcss-win32-arm64-msvc@1.33.0:
     resolution: {integrity: sha512-1K+MPfLSFVpphzpdbfkhlWk6wBrTObBzS2T6db10PNOZgR9GoVsAWzwNyuhUYYbTp23j+4RrncfujZ4uAzXvwA==}
@@ -1808,8 +1836,8 @@ packages:
   poseidon-lite@0.3.0:
     resolution: {integrity: sha512-ilJj4MIve4uBEG7SrtPqUUNkvpJ/pLVbndxa0WvebcQqeIhe+h72JR4g0EvwchUzm9sOQDlOjiDNmRAgxNZl4A==}
 
-  postcss@8.5.34:
-    resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
+  postcss@8.5.35:
+    resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
   prelude-ls@1.2.1:
@@ -1983,6 +2011,11 @@ packages:
 
   tsx@4.23.15:
     resolution: {integrity: sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw==}
+    engines: {node: '>=18.0.0'}
+    hasBin: true
+
+  tsx@4.23.16:
+    resolution: {integrity: sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -2160,8 +2193,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.23.1:
-    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
+  ws@8.23.2:
+    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -2426,12 +2459,12 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)':
+  '@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)':
     dependencies:
       '@cfworker/json-schema': 4.1.8
       '@standard-schema/spec': 1.1.0
       js-tiktoken: 1.0.21
-      langsmith: 0.14.6(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
+      langsmith: 0.14.6(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
       mustache: 4.2.0
       p-queue: 6.6.2
       zod: 4.6.7
@@ -2443,23 +2476,23 @@ snapshots:
       - openai
       - ws
 
-  '@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))':
+  '@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))':
     dependencies:
-      '@langchain/core': 1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
+      '@langchain/core': 1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
 
-  '@langchain/langgraph-sdk@1.17.0(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))':
+  '@langchain/langgraph-sdk@1.17.0(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))':
     dependencies:
-      '@langchain/core': 1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
+      '@langchain/core': 1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
       '@langchain/protocol': 0.0.21
       '@types/json-schema': 7.0.15
       p-queue: 9.3.5
       p-retry: 7.1.1
 
-  '@langchain/langgraph@1.7.7(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(zod@4.6.7)':
+  '@langchain/langgraph@1.7.7(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))(zod@4.6.7)':
     dependencies:
-      '@langchain/core': 1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
-      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))
-      '@langchain/langgraph-sdk': 1.17.0(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))
+      '@langchain/core': 1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
+      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))
+      '@langchain/langgraph-sdk': 1.17.0(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))
       '@langchain/protocol': 0.0.21
       '@standard-schema/spec': 1.1.0
       zod: 4.6.7
@@ -2467,11 +2500,11 @@ snapshots:
       - react
       - react-dom
 
-  '@langchain/openai@1.8.7(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(undici@7.30.5)(ws@8.23.1)':
+  '@langchain/openai@1.8.7(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))(undici@7.30.5)(ws@8.23.2)':
     dependencies:
-      '@langchain/core': 1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
+      '@langchain/core': 1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
       js-tiktoken: 1.0.21
-      openai: 7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7)
+      openai: 7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
@@ -2509,141 +2542,145 @@ snapshots:
 
   '@noble/hashes@2.4.0': {}
 
-  '@nomicfoundation/edr-darwin-arm64@0.26.0':
+  '@nomicfoundation/edr-darwin-arm64@0.27.2':
     optional: true
 
-  '@nomicfoundation/edr-darwin-x64@0.26.0':
+  '@nomicfoundation/edr-darwin-x64@0.27.2':
     optional: true
 
-  '@nomicfoundation/edr-linux-arm64-gnu@0.26.0':
+  '@nomicfoundation/edr-linux-arm64-gnu@0.27.2':
     optional: true
 
-  '@nomicfoundation/edr-linux-arm64-musl@0.26.0':
+  '@nomicfoundation/edr-linux-arm64-musl@0.27.2':
     optional: true
 
-  '@nomicfoundation/edr-linux-x64-gnu@0.26.0':
+  '@nomicfoundation/edr-linux-x64-gnu@0.27.2':
     optional: true
 
-  '@nomicfoundation/edr-linux-x64-musl@0.26.0':
+  '@nomicfoundation/edr-linux-x64-musl@0.27.2':
     optional: true
 
-  '@nomicfoundation/edr-win32-x64-msvc@0.26.0':
+  '@nomicfoundation/edr-win32-x64-msvc@0.27.2':
     optional: true
 
-  '@nomicfoundation/edr@0.26.0':
+  '@nomicfoundation/edr@0.27.2':
     optionalDependencies:
-      '@nomicfoundation/edr-darwin-arm64': 0.26.0
-      '@nomicfoundation/edr-darwin-x64': 0.26.0
-      '@nomicfoundation/edr-linux-arm64-gnu': 0.26.0
-      '@nomicfoundation/edr-linux-arm64-musl': 0.26.0
-      '@nomicfoundation/edr-linux-x64-gnu': 0.26.0
-      '@nomicfoundation/edr-linux-x64-musl': 0.26.0
-      '@nomicfoundation/edr-win32-x64-msvc': 0.26.0
+      '@nomicfoundation/edr-darwin-arm64': 0.27.2
+      '@nomicfoundation/edr-darwin-x64': 0.27.2
+      '@nomicfoundation/edr-linux-arm64-gnu': 0.27.2
+      '@nomicfoundation/edr-linux-arm64-musl': 0.27.2
+      '@nomicfoundation/edr-linux-x64-gnu': 0.27.2
+      '@nomicfoundation/edr-linux-x64-musl': 0.27.2
+      '@nomicfoundation/edr-win32-x64-msvc': 0.27.2
 
   '@nomicfoundation/hardhat-errors@3.1.6':
     dependencies:
-      '@nomicfoundation/hardhat-utils': 5.3.0
+      '@nomicfoundation/hardhat-utils': 5.4.0
 
-  '@nomicfoundation/hardhat-ethers-chai-matchers@3.0.13(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.24.0))(chai@6.3.0)(ethers@6.17.0)(hardhat@3.24.0)':
+  '@nomicfoundation/hardhat-errors@3.3.0':
     dependencies:
-      '@nomicfoundation/hardhat-ethers': 4.2.3(hardhat@3.24.0)
-      '@nomicfoundation/hardhat-utils': 5.3.0
+      '@nomicfoundation/hardhat-utils': 5.4.0
+
+  '@nomicfoundation/hardhat-ethers-chai-matchers@3.0.14(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.25.0))(chai@6.3.0)(ethers@6.17.0)(hardhat@3.25.0)':
+    dependencies:
+      '@nomicfoundation/hardhat-ethers': 4.2.3(hardhat@3.25.0)
+      '@nomicfoundation/hardhat-utils': 5.4.0
       '@types/chai-as-promised': 8.0.2
       chai: 6.3.0
       chai-as-promised: 8.0.2(chai@6.3.0)
       deep-eql: 5.0.2
       ethers: 6.17.0
-      hardhat: 3.24.0
+      hardhat: 3.25.0
 
-  '@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.24.0)':
+  '@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.25.0)':
     dependencies:
       '@nomicfoundation/hardhat-errors': 3.1.6
       '@nomicfoundation/hardhat-utils': 5.3.0
       '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@3.25.76)
       ethereum-cryptography: 3.2.0
       ethers: 6.17.0
-      hardhat: 3.24.0
+      hardhat: 3.25.0
       zod: 3.25.76
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@nomicfoundation/hardhat-ignition-ethers@3.1.6(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.24.0))(@nomicfoundation/hardhat-ignition@3.1.10(@nomicfoundation/hardhat-verify@3.1.5(hardhat@3.24.0))(hardhat@3.24.0))(@nomicfoundation/hardhat-verify@3.1.5(hardhat@3.24.0))(@nomicfoundation/ignition-core@3.1.12)(ethers@6.17.0)(hardhat@3.24.0)':
+  '@nomicfoundation/hardhat-ignition-ethers@3.1.6(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.25.0))(@nomicfoundation/hardhat-ignition@3.1.11(@nomicfoundation/hardhat-verify@3.1.5(hardhat@3.25.0))(hardhat@3.25.0))(@nomicfoundation/hardhat-verify@3.1.5(hardhat@3.25.0))(@nomicfoundation/ignition-core@3.1.13)(ethers@6.17.0)(hardhat@3.25.0)':
     dependencies:
-      '@nomicfoundation/hardhat-errors': 3.1.6
-      '@nomicfoundation/hardhat-ethers': 4.2.3(hardhat@3.24.0)
-      '@nomicfoundation/hardhat-ignition': 3.1.10(@nomicfoundation/hardhat-verify@3.1.5(hardhat@3.24.0))(hardhat@3.24.0)
-      '@nomicfoundation/hardhat-verify': 3.1.5(hardhat@3.24.0)
-      '@nomicfoundation/ignition-core': 3.1.12
+      '@nomicfoundation/hardhat-errors': 3.3.0
+      '@nomicfoundation/hardhat-ethers': 4.2.3(hardhat@3.25.0)
+      '@nomicfoundation/hardhat-ignition': 3.1.11(@nomicfoundation/hardhat-verify@3.1.5(hardhat@3.25.0))(hardhat@3.25.0)
+      '@nomicfoundation/hardhat-verify': 3.1.5(hardhat@3.25.0)
+      '@nomicfoundation/ignition-core': 3.1.13
       ethers: 6.17.0
-      hardhat: 3.24.0
+      hardhat: 3.25.0
 
-  '@nomicfoundation/hardhat-ignition@3.1.10(@nomicfoundation/hardhat-verify@3.1.5(hardhat@3.24.0))(hardhat@3.24.0)':
+  '@nomicfoundation/hardhat-ignition@3.1.11(@nomicfoundation/hardhat-verify@3.1.5(hardhat@3.25.0))(hardhat@3.25.0)':
     dependencies:
-      '@nomicfoundation/hardhat-errors': 3.1.6
-      '@nomicfoundation/hardhat-utils': 5.3.0
-      '@nomicfoundation/hardhat-verify': 3.1.5(hardhat@3.24.0)
-      '@nomicfoundation/ignition-core': 3.1.12
+      '@nomicfoundation/hardhat-errors': 3.3.0
+      '@nomicfoundation/hardhat-utils': 5.4.0
+      '@nomicfoundation/hardhat-verify': 3.1.5(hardhat@3.25.0)
+      '@nomicfoundation/ignition-core': 3.1.13
       '@nomicfoundation/ignition-ui': 3.2.0
-      hardhat: 3.24.0
+      hardhat: 3.25.0
       json5: 2.2.3
       prompts: 2.4.2
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@nomicfoundation/hardhat-keystore@3.1.3(hardhat@3.24.0)':
+  '@nomicfoundation/hardhat-keystore@3.1.3(hardhat@3.25.0)':
     dependencies:
       '@noble/ciphers': 2.4.0
       '@noble/hashes': 2.4.0
-      '@nomicfoundation/hardhat-errors': 3.1.6
-      '@nomicfoundation/hardhat-utils': 5.3.0
+      '@nomicfoundation/hardhat-errors': 3.3.0
+      '@nomicfoundation/hardhat-utils': 5.4.0
       '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@3.25.76)
-      hardhat: 3.24.0
+      hardhat: 3.25.0
       zod: 3.25.76
 
-  '@nomicfoundation/hardhat-mocha@4.0.2(hardhat@3.24.0)(mocha@12.0.3)':
+  '@nomicfoundation/hardhat-mocha@4.0.2(hardhat@3.25.0)(mocha@12.0.3)':
     dependencies:
-      '@nomicfoundation/hardhat-errors': 3.1.6
-      '@nomicfoundation/hardhat-utils': 5.3.0
+      '@nomicfoundation/hardhat-errors': 3.3.0
+      '@nomicfoundation/hardhat-utils': 5.4.0
       '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@3.25.76)
-      hardhat: 3.24.0
+      hardhat: 3.25.0
       mocha: 12.0.3
-      tsx: 4.23.15
+      tsx: 4.23.16
       zod: 3.25.76
 
-  '@nomicfoundation/hardhat-network-helpers@3.0.12(hardhat@3.24.0)':
+  '@nomicfoundation/hardhat-network-helpers@3.0.12(hardhat@3.25.0)':
     dependencies:
       '@nomicfoundation/hardhat-errors': 3.1.6
       '@nomicfoundation/hardhat-utils': 5.3.0
-      hardhat: 3.24.0
+      hardhat: 3.25.0
 
-  '@nomicfoundation/hardhat-toolbox-mocha-ethers@4.0.0(031d28223f5308f4549a9165d7f0834e)':
+  '@nomicfoundation/hardhat-toolbox-mocha-ethers@4.0.0(cfea56105cd3a3b34f59442f871f728f)':
     dependencies:
-      '@nomicfoundation/hardhat-ethers': 4.2.3(hardhat@3.24.0)
-      '@nomicfoundation/hardhat-ethers-chai-matchers': 3.0.13(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.24.0))(chai@6.3.0)(ethers@6.17.0)(hardhat@3.24.0)
-      '@nomicfoundation/hardhat-ignition': 3.1.10(@nomicfoundation/hardhat-verify@3.1.5(hardhat@3.24.0))(hardhat@3.24.0)
-      '@nomicfoundation/hardhat-ignition-ethers': 3.1.6(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.24.0))(@nomicfoundation/hardhat-ignition@3.1.10(@nomicfoundation/hardhat-verify@3.1.5(hardhat@3.24.0))(hardhat@3.24.0))(@nomicfoundation/hardhat-verify@3.1.5(hardhat@3.24.0))(@nomicfoundation/ignition-core@3.1.12)(ethers@6.17.0)(hardhat@3.24.0)
-      '@nomicfoundation/hardhat-keystore': 3.1.3(hardhat@3.24.0)
-      '@nomicfoundation/hardhat-mocha': 4.0.2(hardhat@3.24.0)(mocha@12.0.3)
-      '@nomicfoundation/hardhat-network-helpers': 3.0.12(hardhat@3.24.0)
-      '@nomicfoundation/hardhat-typechain': 3.1.3(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.24.0))(ethers@6.17.0)(hardhat@3.24.0)(typescript@6.0.3)
-      '@nomicfoundation/hardhat-verify': 3.1.5(hardhat@3.24.0)
-      '@nomicfoundation/ignition-core': 3.1.12
+      '@nomicfoundation/hardhat-ethers': 4.2.3(hardhat@3.25.0)
+      '@nomicfoundation/hardhat-ethers-chai-matchers': 3.0.14(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.25.0))(chai@6.3.0)(ethers@6.17.0)(hardhat@3.25.0)
+      '@nomicfoundation/hardhat-ignition': 3.1.11(@nomicfoundation/hardhat-verify@3.1.5(hardhat@3.25.0))(hardhat@3.25.0)
+      '@nomicfoundation/hardhat-ignition-ethers': 3.1.6(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.25.0))(@nomicfoundation/hardhat-ignition@3.1.11(@nomicfoundation/hardhat-verify@3.1.5(hardhat@3.25.0))(hardhat@3.25.0))(@nomicfoundation/hardhat-verify@3.1.5(hardhat@3.25.0))(@nomicfoundation/ignition-core@3.1.13)(ethers@6.17.0)(hardhat@3.25.0)
+      '@nomicfoundation/hardhat-keystore': 3.1.3(hardhat@3.25.0)
+      '@nomicfoundation/hardhat-mocha': 4.0.2(hardhat@3.25.0)(mocha@12.0.3)
+      '@nomicfoundation/hardhat-network-helpers': 3.0.12(hardhat@3.25.0)
+      '@nomicfoundation/hardhat-typechain': 3.1.3(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.25.0))(ethers@6.17.0)(hardhat@3.25.0)(typescript@6.0.3)
+      '@nomicfoundation/hardhat-verify': 3.1.5(hardhat@3.25.0)
+      '@nomicfoundation/ignition-core': 3.1.13
       chai: 6.3.0
       ethers: 6.17.0
-      hardhat: 3.24.0
+      hardhat: 3.25.0
       mocha: 12.0.3
 
-  '@nomicfoundation/hardhat-typechain@3.1.3(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.24.0))(ethers@6.17.0)(hardhat@3.24.0)(typescript@6.0.3)':
+  '@nomicfoundation/hardhat-typechain@3.1.3(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.25.0))(ethers@6.17.0)(hardhat@3.25.0)(typescript@6.0.3)':
     dependencies:
-      '@nomicfoundation/hardhat-errors': 3.1.6
-      '@nomicfoundation/hardhat-ethers': 4.2.3(hardhat@3.24.0)
-      '@nomicfoundation/hardhat-utils': 5.3.0
+      '@nomicfoundation/hardhat-errors': 3.3.0
+      '@nomicfoundation/hardhat-ethers': 4.2.3(hardhat@3.25.0)
+      '@nomicfoundation/hardhat-utils': 5.4.0
       '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@3.25.76)
       '@typechain/ethers-v6': 0.5.1(ethers@6.17.0)(typechain@8.3.2(typescript@6.0.3))(typescript@6.0.3)
       ethers: 6.17.0
-      hardhat: 3.24.0
+      hardhat: 3.25.0
       typechain: 8.3.2(typescript@6.0.3)
       zod: 3.25.76
     transitivePeerDependencies:
@@ -2661,32 +2698,43 @@ snapshots:
       rfdc: 1.4.1
       undici: 7.30.5
 
+  '@nomicfoundation/hardhat-utils@5.4.0':
+    dependencies:
+      '@streamparser/json-node': 0.0.26
+      env-paths: 4.0.0
+      ethereum-cryptography: 3.2.0
+      fast-equals: 6.4.4
+      json-stream-stringify: 3.1.7
+      micro-eth-signer: 0.19.0
+      rfdc: 1.4.1
+      undici: 7.30.5
+
   '@nomicfoundation/hardhat-vendored@3.0.4': {}
 
-  '@nomicfoundation/hardhat-verify@3.1.5(hardhat@3.24.0)':
+  '@nomicfoundation/hardhat-verify@3.1.5(hardhat@3.25.0)':
     dependencies:
-      '@nomicfoundation/hardhat-errors': 3.1.6
-      '@nomicfoundation/hardhat-utils': 5.3.0
+      '@nomicfoundation/hardhat-errors': 3.3.0
+      '@nomicfoundation/hardhat-utils': 5.4.0
       '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@3.25.76)
       cbor2: 2.4.2
-      hardhat: 3.24.0
+      hardhat: 3.25.0
       zod: 3.25.76
 
   '@nomicfoundation/hardhat-zod-utils@3.0.9(zod@3.25.76)':
     dependencies:
-      '@nomicfoundation/hardhat-errors': 3.1.6
-      '@nomicfoundation/hardhat-utils': 5.3.0
+      '@nomicfoundation/hardhat-errors': 3.3.0
+      '@nomicfoundation/hardhat-utils': 5.4.0
       zod: 3.25.76
 
-  '@nomicfoundation/ignition-core@3.1.12':
+  '@nomicfoundation/ignition-core@3.1.13':
     dependencies:
       '@ethersproject/address': 5.8.0
-      '@nomicfoundation/hardhat-errors': 3.1.6
-      '@nomicfoundation/hardhat-utils': 5.3.0
+      '@nomicfoundation/hardhat-errors': 3.3.0
+      '@nomicfoundation/hardhat-utils': 5.4.0
       '@nomicfoundation/solidity-analyzer': 0.1.2
       cbor2: 2.4.2
       ethers: 6.17.0
-      immer: 11.2.10
+      immer: 11.2.14
       lodash-es: 4.18.1
       ndjson: 2.0.0
     transitivePeerDependencies:
@@ -2965,14 +3013,14 @@ snapshots:
       '@typescript-eslint/types': 8.75.0
       eslint-visitor-keys: 5.0.1
 
-  '@vitest/mocker@5.1.2(vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15))':
+  '@vitest/mocker@5.1.2(vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.16))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      vite: 8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.16)
 
   '@vitest/spy@5.1.2': {}
 
@@ -3280,6 +3328,8 @@ snapshots:
 
   fast-equals@6.4.3: {}
 
+  fast-equals@6.4.4: {}
+
   fast-json-stable-stringify@2.1.0: {}
 
   fast-levenshtein@2.0.6: {}
@@ -3349,11 +3399,11 @@ snapshots:
 
   graceful-fs@4.2.12: {}
 
-  hardhat@3.24.0:
+  hardhat@3.25.0:
     dependencies:
-      '@nomicfoundation/edr': 0.26.0
-      '@nomicfoundation/hardhat-errors': 3.1.6
-      '@nomicfoundation/hardhat-utils': 5.3.0
+      '@nomicfoundation/edr': 0.27.2
+      '@nomicfoundation/hardhat-errors': 3.3.0
+      '@nomicfoundation/hardhat-utils': 5.4.0
       '@nomicfoundation/hardhat-vendored': 3.0.4
       '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@3.25.76)
       '@nomicfoundation/solidity-analyzer': 0.1.2
@@ -3366,8 +3416,8 @@ snapshots:
       p-map: 7.1.2
       resolve.exports: 2.0.4
       semver: 7.8.6
-      tsx: 4.23.15
-      ws: 8.23.1
+      tsx: 4.23.16
+      ws: 8.23.2
       zod: 3.25.76
     transitivePeerDependencies:
       - bufferutil
@@ -3391,7 +3441,7 @@ snapshots:
 
   ignore@7.0.17: {}
 
-  immer@11.2.10: {}
+  immer@11.2.14: {}
 
   imurmurhash@0.1.4: {}
 
@@ -3465,12 +3515,12 @@ snapshots:
 
   kleur@3.0.3: {}
 
-  langchain@1.6.11(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1):
+  langchain@1.6.11(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2):
     dependencies:
-      '@langchain/core': 1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
-      '@langchain/langgraph': 1.7.7(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(zod@4.6.7)
-      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))
-      langsmith: 0.14.6(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
+      '@langchain/core': 1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
+      '@langchain/langgraph': 1.7.7(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))(zod@4.6.7)
+      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.3(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2))
+      langsmith: 0.14.6(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@modelcontextprotocol/sdk'
@@ -3482,12 +3532,12 @@ snapshots:
       - react-dom
       - ws
 
-  langsmith@0.14.6(openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1):
+  langsmith@0.14.6(openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7))(ws@8.23.2):
     dependencies:
       p-queue: 6.6.2
     optionalDependencies:
-      openai: 7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7)
-      ws: 8.23.1
+      openai: 7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7)
+      ws: 8.23.2
 
   levn@0.4.1:
     dependencies:
@@ -3635,10 +3685,10 @@ snapshots:
     dependencies:
       wrappy: 1.0.2
 
-  openai@7.71.0(undici@7.30.5)(ws@8.23.1)(zod@4.6.7):
+  openai@7.71.0(undici@7.30.5)(ws@8.23.2)(zod@4.6.7):
     optionalDependencies:
       undici: 7.30.5
-      ws: 8.23.1
+      ws: 8.23.2
       zod: 4.6.7
 
   optionator@0.9.4:
@@ -3701,7 +3751,7 @@ snapshots:
 
   poseidon-lite@0.3.0: {}
 
-  postcss@8.5.34:
+  postcss@8.5.35:
     dependencies:
       nanoid: 3.3.20
       picocolors: 1.1.1
@@ -3876,6 +3926,12 @@ snapshots:
     optionalDependencies:
       fsevents: 2.3.3
 
+  tsx@4.23.16:
+    dependencies:
+      esbuild: 0.28.2
+    optionalDependencies:
+      fsevents: 2.3.3
+
   turbo@2.11.14:
     optionalDependencies:
       '@turbo/darwin-64': 2.11.14
@@ -3937,11 +3993,11 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
-  vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15):
+  vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.16):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
-      postcss: 8.5.34
+      postcss: 8.5.35
       rolldown: 1.4.0
       tinyglobby: 0.2.17
     optionalDependencies:
@@ -3949,12 +4005,12 @@ snapshots:
       esbuild: 0.28.2
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
-      tsx: 4.23.15
+      tsx: 4.23.16
 
-  vitest@5.1.2(@types/node@22.20.7)(vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)):
+  vitest@5.1.2(@types/node@22.20.7)(vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.16)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15))
+      '@vitest/mocker': 5.1.2(vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.16))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -3965,7 +4021,7 @@ snapshots:
       tinybench: 6.2.5
       tinyexec: 1.5.1
       tinyglobby: 0.2.17
-      vite: 8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.16)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 22.20.7
@@ -3991,7 +4047,7 @@ snapshots:
 
   ws@8.21.0: {}
 
-  ws@8.23.1: {}
+  ws@8.23.2: {}
 
   yocto-queue@0.1.0: {}
 
