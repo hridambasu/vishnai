@@ -35,6 +35,6 @@
   "devDependencies": {
     "@vault/crypto": "workspace:*",
     "json-schema-to-typescript": "^16.0.0",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.16"
   }
 }
