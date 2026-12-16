@@ -24,7 +24,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@langchain/core": "^1.5.3",
+    "@langchain/core": "^1.5.4",
     "@vault/crypto": "workspace:*",
     "@vault/vault-client": "workspace:*",
     "langchain": "^1.6.11",
