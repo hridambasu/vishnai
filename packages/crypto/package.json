@@ -24,7 +24,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "ethers": "^6.17.0",
+    "ethers": "^6.18.0",
     "poseidon-lite": "^0.3.0"
   }
 }
