@@ -12,7 +12,7 @@
     "test": "tsx src/quickstart.ts"
   },
   "dependencies": {
-    "@langchain/openai": "^1.8.7",
+    "@langchain/openai": "^1.9.0",
     "@vault/agent": "workspace:*",
     "@vault/crypto": "workspace:*",
     "@vault/vault-client": "workspace:*"
