@@ -24,10 +24,10 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@langchain/core": "^1.5.3",
+    "@langchain/core": "^1.5.6",
     "@vault/crypto": "workspace:*",
     "@vault/vault-client": "workspace:*",
-    "langchain": "^1.6.11",
+    "langchain": "^1.6.13",
     "zod": "^4.6.7"
   }
 }
